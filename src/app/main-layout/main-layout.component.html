@@ -1,0 +1,27 @@
+<div class="grid">
+    
+    <div style="justify-self: center;display: block;">
+        <app-menu-main-top></app-menu-main-top>
+    </div>
+    
+    <div style="grid-column: 1 / 2;grid-row: 1 / 4;align-self:start;justify-self: start;position: sticky;top: 0;">
+        <app-menu-main-left></app-menu-main-left>
+    </div>    
+    
+    <div style="align-self:start;justify-self: start;overflow-wrap: anywhere;">
+        <router-outlet #outlet="outlet"></router-outlet>
+    </div>
+    
+    <div style="grid-column: 3 / 4;grid-row: 1 / 4;align-self:start;justify-self: end;">
+        <app-menu-main-right></app-menu-main-right>
+    </div>
+
+    <div style="align-self:end;justify-self: center;display: block;">
+        <app-menu-main-bottom></app-menu-main-bottom>
+    </div>
+    
+</div>
+
+
+
+

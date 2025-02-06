@@ -5,7 +5,12 @@
   "projects": {
     "asuUI": {
       "projectType": "application",
-      "schematics": {},
+      "schematics": { "@schematics/angular:component": { "skipTests" : true }
+                    , "@schematics/angular:service": { "skipTests" : true }
+                    , "@schematics/angular:class": { "skipTests" : true }
+                    , "@schematics/angular:interface": { "skipTests" : true }
+                    , "@schematics/angular:guard": { "skipTests" : true }
+                    },
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
@@ -56,7 +61,15 @@
           "defaultConfiguration": "production"
         },
         "serve": {
+          "options": {
+            "sslKey": "../alex-angular.key",
+            "sslCert": "../alex-angular.crt"
+          },
           "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "asuUI:build",
+            "proxyConfig": "./proxy.conf.json"
+          },
           "configurations": {
             "production": {
               "buildTarget": "asuUI:build:production"

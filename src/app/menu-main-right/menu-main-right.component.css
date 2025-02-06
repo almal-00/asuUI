@@ -1,0 +1,10 @@
+:host {
+  --border-color: red;
+}
+
+.menu-main-right {
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  text-align: left;
+  height: min-content;
+}

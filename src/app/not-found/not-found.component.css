@@ -1,0 +1,9 @@
+:host {
+  --border-color: red;
+}
+
+.not-found {
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  text-align: center;
+}

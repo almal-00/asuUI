@@ -1,0 +1,11 @@
+:host {
+    --border-color: red;
+}
+
+.home {
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 10px;
+    text-align: center;
+    white-space: nowrap;
+}

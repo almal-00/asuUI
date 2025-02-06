@@ -1,0 +1,34 @@
+<table class="asuPrSAP">
+    
+    <thead>
+        <tr class="asuPrSAP" valign="bottom">
+            <td rowspan="2" style="border-bottom:1px solid;border-right:1px dotted;" class="tableHead">okeiList.code</td>
+            <td rowspan="2" style="border-bottom:1px solid;border-right:1px dotted;" class="tableHead">okeiList.coeff</td>
+            <td rowspan="2" style="border-bottom:1px solid;border-right:1px dotted;" class="tableHead">okeiList.name</td>
+            <td colspan="2" style="border-bottom:1px dotted;border-right:1px dotted;" class="tableHead">okeiList.nameAbstract</td>
+            <td colspan="2" style="border-bottom:1px dotted;border-right:1px dotted;" class="tableHead">okeiList.nameAlphNum</td>
+        </tr>
+        <tr class="asuPrSAP" valign="bottom">
+            <td style="border-bottom:1px solid;border-right:1px dotted;" class="tableHead">okeiList.nameAbstract.national</td>
+            <td style="border-bottom:1px solid;border-right:1px dotted;" class="tableHead">okeiList.nameAbstract.international</td>
+            <td style="border-bottom:1px solid;border-right:1px dotted;" class="tableHead">okeiList.nameAlphNum.national</td>
+            <td style="border-bottom:1px solid;border-right:1px dotted;" class="tableHead">okeiList.nameAlphNum.international</td>
+        </tr>
+    </thead>
+    
+    <tbody>
+        @for ( okei of okeiList; track okei.id )  {
+            <tr>
+                <td align="center" style="border-right:1px dotted;">{{ okei.code }}</td>
+                <td align="center" style="border-right:1px dotted;">{{ okei.coeff }}</td>
+                <td align="left"   style="border-right:1px dotted;">{{ okei.name }}</td>
+                <td align="center" style="border-right:1px dotted;">{{ okei.symbolNat }}</td>
+                <td align="center" style="border-right:1px dotted;">{{ okei.symbolIntNat }}</td>
+                <td align="center" style="border-right:1px dotted;">{{ okei.codeAlphNat }}</td>
+                <td align="center" style="border-right:1px dotted;">{{ okei.codeAlphIntNat }}</td>
+            </tr>
+        }
+    </tbody>
+    
+</table>
+

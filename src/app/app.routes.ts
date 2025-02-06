@@ -1,3 +1,31 @@
-import { Routes } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 
-export const routes: Routes = [];
+import { LoginPageComponent }        from './login-page/login-page.component';
+import { MainLayoutComponent }        from './main-layout/main-layout.component';
+import { HomeComponent }        from './home/home.component';
+import { OkeiListComponent }    from './okei-list/okei-list.component';
+import { StockListComponent }    from './stock-list/stock-list.component';
+import { AboutComponent }       from './about/about.component';
+import { NotFoundComponent }    from './not-found/not-found.component';
+import { canActivateAuth }    from './services/access.guard';
+
+export const routes: Routes = [ { path: 'login', component: LoginPageComponent }
+                              , { path: ''
+                                , component: MainLayoutComponent
+                                , children: [ { path: ''         , component: HomeComponent }
+                                            , { path: 'okeiList' , component: OkeiListComponent }
+                                            , { path: 'stockList', component: StockListComponent }
+                                            , { path: 'home'     , component: HomeComponent }
+                                            , { path: 'about'    , component: AboutComponent }
+                                            , { path: '**'       , component: NotFoundComponent }
+                                            ]
+                                , canActivate : [canActivateAuth]
+                                }
+                              //, { path: 'login', component: LoginPageComponent }
+                              ];
+                            /*
+export const routes: Routes = [ { path: ''      , component: HomeComponent }
+                              , { path: 'home'  , component: HomeComponent }
+                              , { path: 'about' , component: AboutComponent }
+                              , { path: '**'    , component: NotFoundComponent }
+                              ];*/

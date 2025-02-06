@@ -1,0 +1,13 @@
+:host {
+    --border-color: red;
+}
+
+.menu-main-top {
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    text-align: center;
+}
+
+li {
+    display: inline;
+}

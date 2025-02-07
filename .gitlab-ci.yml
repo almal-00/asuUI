@@ -39,6 +39,8 @@ package:
   tags:
     - $TAGS
   script:
+    - type ng
+    - type npm
     - ng version
     - npm version
     - pwd

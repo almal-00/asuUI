@@ -45,3 +45,4 @@ package:
     - ls -al
     - ls -al src
     - ls -al src/app
+    - ng build --deploy-url /asuUI/ --base-href /asuUI/ --cross-origin anonymous

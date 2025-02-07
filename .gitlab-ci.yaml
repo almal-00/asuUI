@@ -1,0 +1,48 @@
+variables:
+  TAGS: asuUIdeveloper
+  DIR: $GITLAB_USER_LOGIN
+  
+workflow:
+  rules:
+    - if: $CI_COMMIT_REF_SLUG == "test"
+      variables:
+        TAGS: "asuUI, asub-b"
+        NAMESPACE: default
+        DIR: $CI_COMMIT_REF_SLUG
+        K8S_CI_TOKEN: $K8S_CI_TOKEN_DEPLOY_ASUB_B
+        K8S_SERVER: $K8S_SERVER_ASUB_B
+        HELM_INSTALL: $CI_PROJECT_PATH_SLUG
+    - if: $CI_COMMIT_REF_SLUG == "stable"
+      variables:
+        TAGS: "asuUI, asu"
+        NAMESPACE: default
+        DIR: $CI_COMMIT_REF_SLUG
+        K8S_CI_TOKEN: $K8S_CI_TOKEN_DEPLOY_ASU
+        K8S_SERVER: $K8S_SERVER_ASU
+        HELM_INSTALL: $CI_PROJECT_PATH_SLUG
+    - if: $GITLAB_USER_LOGIN == "alex" || $GITLAB_USER_LOGIN == "malakhovskiy_as"
+      variables:
+        TAGS: asuUIdeveloper
+        NAMESPACE: asu-developer-alex
+        DIR: alex
+        K8S_CI_TOKEN: $K8S_CI_TOKEN_ALEX
+        K8S_SERVER: $K8S_SERVER_DEVELOPER
+        HELM_INSTALL: alex-asuui
+    #- when: always
+    
+stages:
+  - package
+
+package:
+  stage: package
+  image: $PACKAGE_IMAGE
+  tags:
+    - $TAGS
+  script:
+    - ng --version
+    - npm --version
+    - pwd
+    - ls -al
+    - ls -al src
+    - ls -al src/app
+    - cat src/app/build.ts

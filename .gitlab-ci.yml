@@ -45,4 +45,7 @@ package:
     - ls -al
     - ls -al src
     - ls -al src/app
+    - echo $PATH
+    - ls -al /usr/local/bin
+    - ls -al /usr/local/lib
     - ng build --deploy-url /asuUI/ --base-href /asuUI/ --cross-origin anonymous

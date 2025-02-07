@@ -39,10 +39,9 @@ package:
   tags:
     - $TAGS
   script:
-    - ng --version
-    - npm --version
+    - ng version
+    - npm version
     - pwd
     - ls -al
     - ls -al src
     - ls -al src/app
-    - cat src/app/build.ts

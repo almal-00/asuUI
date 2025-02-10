@@ -48,7 +48,7 @@ package:
     - tar cvfC asuUI.tar dist asuUI
     - ls -al dist/asuUI
   artifacts:
-    pathss:
+    paths:
       - asuUI.tar
     expire_in: 2 week
   rules:

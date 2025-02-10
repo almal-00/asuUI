@@ -45,8 +45,8 @@ package:
     - ls -al
     - ng build --deploy-url /asuUI/ --base-href /asuUI/ --cross-origin anonymous
     - ls -al dist
-    - tar cvfC asuUI.tar dist asuUI
-    - ls -al dist/asuUI
+    - ls -al dist/asu-ui
+    - tar cvfC asuUI.tar dist asu-ui
   artifacts:
     paths:
       - asuUI.tar

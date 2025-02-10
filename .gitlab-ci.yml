@@ -39,6 +39,7 @@ package:
   tags:
     - $TAGS
   script:
+    - env
     - type ng
     - type npm
     - ng version

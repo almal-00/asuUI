@@ -32,6 +32,7 @@ workflow:
     
 stages:
   - package
+  - createimage
 
 package:
   stage: package
@@ -46,11 +47,31 @@ package:
     - ng build --deploy-url /asuUI/ --base-href /asuUI/ --cross-origin anonymous
     - ls -al dist
     - ls -al dist/asu-ui
-    - tar cvfC asuUI.tar dist asu-ui
+    - tar cv -f asuUI.tar -C dist/asu-ui .
   artifacts:
     paths:
       - asuUI.tar
     expire_in: 2 week
+  rules:
+    - if: $CI_COMMIT_REF_SLUG == "main" || $CI_COMMIT_REF_SLUG == "test" || $CI_COMMIT_REF_SLUG == "stable"
+      when: manual
+    - when: on_success
+    
+createimage:
+  stage: createimage
+  image: 
+    name: $KANIKO_IMAGE
+    entrypoint: [""]
+  tags:
+    - $TAGS
+  before_script:
+    - mkdir -p $CI_PROJECT_DIR/docker
+    - cp -r /dockerbuilds/asuUI/$CI_COMMIT_REF_SLUG/* $CI_PROJECT_DIR/docker
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"$CI_REGISTRY_USER\",\"password\":\"$CI_REGISTRY_PASSWORD\"}}}" > /kaniko/.docker/config.json
+    - cp /dockerbuilds/additional-ca-cert-bundle.crt /kaniko/ssl/certs/additional-ca-cert-bundle.crt
+  script: 
+    - /kaniko/executor --context $CI_PROJECT_DIR --dockerfile docker/Dockerfile --destination $CI_REGISTRY_IMAGE/$CI_COMMIT_REF_SLUG:$CI_PIPELINE_ID
   rules:
     - if: $CI_COMMIT_REF_SLUG == "main" || $CI_COMMIT_REF_SLUG == "test" || $CI_COMMIT_REF_SLUG == "stable"
       when: manual

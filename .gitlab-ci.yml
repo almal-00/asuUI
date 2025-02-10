@@ -33,6 +33,7 @@ workflow:
 stages:
   - package
   - createimage
+  - deploy
 
 package:
   stage: package
@@ -76,3 +77,26 @@ createimage:
     - if: $CI_COMMIT_REF_SLUG == "main" || $CI_COMMIT_REF_SLUG == "test" || $CI_COMMIT_REF_SLUG == "stable"
       when: manual
     - when: on_success
+    
+deploy:
+  stage: deploy
+  image: $KUBE_HELM_IMAGE
+  tags:
+    - $TAGS
+  script:
+    - kubectl config set-cluster k8s --insecure-skip-tls-verify=true --server=$K8S_SERVER
+    - kubectl config set-credentials ci --token=$K8S_CI_TOKEN
+    - kubectl config set-context ci --cluster=k8s --user=ci
+    - kubectl config use-context ci
+    - helm upgrade -f /dockerbuilds/asuUI/$DIR/values.yaml --install $HELM_INSTALL .helm
+        --set image=$CI_REGISTRY_IMAGE/$CI_COMMIT_REF_SLUG
+        --set imageTag=$CI_PIPELINE_ID
+        --wait
+        --timeout 300s
+        --atomic
+        --debug
+        --namespace $NAMESPACE
+  rules:
+    - if: $CI_COMMIT_REF_SLUG == "main" || $CI_COMMIT_REF_SLUG == "test" || $CI_COMMIT_REF_SLUG == "stable"
+      when: manual
+    - when: on_success         

@@ -39,14 +39,14 @@ package:
   tags:
     - $TAGS
   script:
-    - dnf -y install epel-release
     - rm -rf node_modules
-    - rm package-lock.json
+    - rm package-lock.json  
+    - echo "proxy=http://proxy.korundm.local:3128" >> /etc/dnf/dnf.conf
+    - dnf -y update
+    - dnf -y install epel-release
+    - dnf -y module install nodejs:20
     - npm config set https-proxy http://proxy.korundm.local:3128
-    - npm install
     - npm install -g @angular/cli@18.2.6
-    - type ng
-    - type npm
     - ng version
     - npm version
     - pwd

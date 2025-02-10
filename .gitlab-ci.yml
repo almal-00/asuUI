@@ -47,6 +47,7 @@ package:
     - dnf -y module install nodejs:20
     - npm config set https-proxy http://proxy.korundm.local:3128
     - npm install -g @angular/cli@18.2.6
+    - npm install -g @angular-devkit/build-angular@18.2.6
     - ng version
     - npm version
     - pwd

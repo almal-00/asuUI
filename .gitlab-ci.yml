@@ -44,3 +44,14 @@ package:
     - pwd
     - ls -al
     - ng build --deploy-url /asuUI/ --base-href /asuUI/ --cross-origin anonymous
+    - ls -al dist
+    - tar cvfC asuUI.tar dist asuUI
+    - ls -al dist/asuUI
+  artifacts:
+    path:
+      - asuUI.tar
+    expire_in: 2 week
+  rules:
+    - if: $CI_COMMIT_REF_SLUG == "main" || $CI_COMMIT_REF_SLUG == "test" || $CI_COMMIT_REF_SLUG == "stable"
+      when: manual
+    - when: on_success

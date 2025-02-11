@@ -45,7 +45,7 @@ package:
     - npm version
     - pwd
     - ls -al
-    - ng build --base-href /asuUI/ --cross-origin anonymous
+    - ng build --deploy-url /asuUI/ --base-href /asuUI/ --cross-origin anonymous
     - ls -al dist
     - ls -al dist/asu-ui
     - tar cv -f asuUI.tar -C dist/asu-ui .

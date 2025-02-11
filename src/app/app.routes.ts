@@ -13,7 +13,7 @@ export const routes: Routes = [ { path: 'login', component: LoginPageComponent }
                               , { path: ''
                                 , component: MainLayoutComponent
                                 , children: [ { path: ''         , component: HomeComponent }
-                                            , { path: 'okeiList' , component: OkeiListComponent }
+                                            , { path: '/okeiList' , component: OkeiListComponent }
                                             , { path: 'stockList', component: StockListComponent }
                                             , { path: 'home'     , component: HomeComponent }
                                             , { path: 'about'    , component: AboutComponent }

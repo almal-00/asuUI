@@ -17,24 +17,24 @@
       "architect": {
         "build": {
           "builder": "@angular-devkit/build-angular:application",
-          "options": {
-            "outputPath": "dist/asu-ui",
-            "index": "src/index.html",
-            "browser": "src/main.ts",
-            "polyfills": [
-              "zone.js"
-            ],
-            "tsConfig": "tsconfig.app.json",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "public"
-              }
-            ],
-            "styles": [
-              "src/styles.css"
-            ],
-            "scripts": []
+          "options": { "baseHref": "/asuUI/"
+                     , "outputPath": "dist/asu-ui"
+                     , "index": "src/index.html"
+                     , "browser": "src/main.ts"
+                     , "polyfills": [
+                                        "zone.js"
+                                    ]
+                     , "tsConfig": "tsconfig.app.json"
+                     , "assets": [
+                                    {
+                                      "glob": "**/*"
+                                    , "input": "public"
+                                    }
+                                  ]
+                     , "styles": [
+                                    "src/styles.css"
+                                 ]
+                     , "scripts": []
           },
           "configurations": {
             "production": {

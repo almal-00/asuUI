@@ -1,24 +1,43 @@
-<div class="grid">
+<div>
     
-    <div style="justify-self: center;display: block;">
-        <app-menu-main-top></app-menu-main-top>
-    </div>
+    <!-- верхняя менюшка -->
+    <app-menu-main-top-manage (mouseenter)="toggleTopMenu()"></app-menu-main-top-manage>
+    <app-menu-main-top [style.left]="menuTopLeft"
+                       [style.right]="menuTopRight"
+                       [style.top]="menuTopTop"
+                       [style.height]="menuTopHeight"
+    ></app-menu-main-top>
     
-    <div style="grid-column: 1 / 2;grid-row: 1 / 4;align-self:start;justify-self: start;position: sticky;top: 0;">
-        <app-menu-main-left></app-menu-main-left>
-    </div>    
+    <!-- левая менюшка -->
+    <app-menu-main-left-manage (mouseenter)="toggleLeftMenu()"></app-menu-main-left-manage>
+    <app-menu-main-left [style.left]="menuLeftLeft"
+                        [style.width]="menuLeftWidth"
+                        [style.top]="menuLeftTop"
+                        [style.bottom]="menuLeftBottom"
+    ></app-menu-main-left>   
     
-    <div style="align-self:start;justify-self: start;overflow-wrap: anywhere;">
-        <router-outlet #outlet="outlet"></router-outlet>
-    </div>
+    <!-- окно вывода информации -->
+     <app-main-arrea [style.left]="mainArreaLeft"
+                     [style.top]="mainArreaTop"
+                     [style.right]="mainArreaRight"
+                     [style.bottom]="mainArreaBottom"
+    ></app-main-arrea>      
     
-    <div style="grid-column: 3 / 4;grid-row: 1 / 4;align-self:start;justify-self: end;">
-        <app-menu-main-right></app-menu-main-right>
-    </div>
+    <!-- правая менюшка -->
+    <app-menu-main-right-manage (mouseenter)="toggleRightMenu()"></app-menu-main-right-manage>
+    <app-menu-main-right [style.right]="menuRightRight"
+                         [style.width]="menuRightWidth"
+                         [style.top]="menuRightTop"
+                         [style.bottom]="menuRightBottom"
+    ></app-menu-main-right>
 
-    <div style="align-self:end;justify-self: center;display: block;">
-        <app-menu-main-bottom></app-menu-main-bottom>
-    </div>
+    <!-- нижняя менюшка -->
+    <app-menu-main-bottom-manage (mouseenter)="toggleBottomMenu()"></app-menu-main-bottom-manage>
+    <app-menu-main-bottom [style.left]="menuBottomLeft"
+                          [style.right]="menuBottomRight"
+                          [style.bottom]="menuBottomBottom"
+                          [style.height]="menuBottomHeight"
+    ></app-menu-main-bottom>
     
 </div>
 

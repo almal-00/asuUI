@@ -1,0 +1,5 @@
+:host {
+    position: absolute; /* absolute или fixed: влияет на вертикальный скроллинг */
+    
+    padding: 5px;
+}

@@ -1,16 +1,16 @@
 # asuUI
 
     Программа представляет из себя WEB-интерфейс к микросервисам АСУ.
-Создана на фреймворке [Angular CLI](https://github.com/angular/angular-cli) и изначально сгенерирован версией 18.2.6.
+Создана на фреймворке [Angular CLI](https://github.com/angular/angular-cli) и изначально сгенерирована версией 18.2.6.
 Для аторизации используется Keycloak.
 
 ## Сборка
 
-  Сборка прозиводится командой:
+  Сборка производится командой:
 
 ng build --configuration $CONFIGURATION --base-href /asuUI/ --cross-origin anonymous
 
-, где $CONFIGURATION - имя конфигурации. Для работе на основонм сервере значение должно быть production
+, где $CONFIGURATION - имя конфигурации. Для работы на основном сервере значение должно быть production
 
   В результате сборки создаётся директория  dist, в которой лежат рабочие файлы.
 
@@ -34,4 +34,4 @@ ng build --configuration $CONFIGURATION --base-href /asuUI/ --cross-origin anony
 Файлы находятся в директории asu-ui/src/environments
 Файлы настроены на сборку проекта с CONFIGURATION = production
 Если нужна какая-то другая конфигурация, то её можно создать по аналогии с конфигурацией alex, не
-забыв добавить новую конфигурацию в файл angular.json
+забыв добавить описание новой конфигурации в файл angular.json

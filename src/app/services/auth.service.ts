@@ -5,6 +5,8 @@ import { Router } from '@angular/router';
 import { TokenResponse } from '../dto/token-response';
 import { CookieService } from 'ngx-cookie-service';
 
+import { environmentURL } from '../../environments/environmentURL';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -46,7 +48,7 @@ export class AuthService {
                                    .set ( 'grant_type', 'password' )
       try {
           return this.http
-                     .post<TokenResponse> ( 'https://alex.asudev.korundm.local/auth/realms/master/protocol/openid-connect/token'
+                     .post<TokenResponse> ( environmentURL.token
                                           , body.toString()
                                           , { headers: new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded') }
 
@@ -64,7 +66,7 @@ export class AuthService {
                                      .set ( 'client_id', 'asuUI' )
                                      .set ( 'grant_type', 'refresh_token' )
         return this.http
-                   .post<TokenResponse> ( 'https://alex.asudev.korundm.local/auth/realms/master/protocol/openid-connect/token'
+                   .post<TokenResponse> ( environmentURL.token
                                         , body.toString()
                                         , { headers: new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded') }
                                         )

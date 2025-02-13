@@ -3,6 +3,8 @@ import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http'
 import { Observable, tap } from 'rxjs';
 import { Result } from '../entity/result';
 
+import { environmentURL } from '../../environments/environmentURL';
+import { environmentPATH } from '../../environments/environmentPATH';
 
 @Injectable({
   providedIn: 'root'
@@ -16,6 +18,6 @@ export class OkeiService {
     }
   
     getList<Result>() {
-        return this.http.get<Result> ( "https://alex.asudev.korundm.local/asuWEBquarkus/okei/list" )
+        return this.http.get<Result> ( environmentURL.asuweb + environmentPATH.okeiList )
     }
 }

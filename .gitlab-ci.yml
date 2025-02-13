@@ -8,6 +8,7 @@ workflow:
       variables:
         TAGS: "asuUI, asub-b"
         NAMESPACE: default
+        CONFIGURATION: test
         DIR: $CI_COMMIT_REF_SLUG
         K8S_CI_TOKEN: $K8S_CI_TOKEN_DEPLOY_ASUB_B
         K8S_SERVER: $K8S_SERVER_ASUB_B
@@ -16,6 +17,7 @@ workflow:
       variables:
         TAGS: "asuUI, asu"
         NAMESPACE: default
+        CONFIGURATION: production
         DIR: $CI_COMMIT_REF_SLUG
         K8S_CI_TOKEN: $K8S_CI_TOKEN_DEPLOY_ASU
         K8S_SERVER: $K8S_SERVER_ASU
@@ -24,6 +26,7 @@ workflow:
       variables:
         TAGS: asuUIdeveloper
         NAMESPACE: asu-developer-alex
+        CONFIGURATION: alex
         DIR: alex
         K8S_CI_TOKEN: $K8S_CI_TOKEN_ALEX
         K8S_SERVER: $K8S_SERVER_DEVELOPER
@@ -45,7 +48,7 @@ package:
     - npm version
     - pwd
     - ls -al
-    - ng build --configuration production --base-href /asuUI/ --cross-origin anonymous
+    - ng build --configuration $CONFIGURATION --base-href /asuUI/ --cross-origin anonymous
     - ls -al dist
     - ls -al dist/asu-ui
     - tar cv -f asuUI.tar -C dist/asu-ui .

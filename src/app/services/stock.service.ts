@@ -1,6 +1,9 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http'
 
+import { environmentURL  } from '../../environments/environmentURL';
+import { environmentPATH } from '../../environments/environmentPATH';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -11,7 +14,7 @@ export class StockService {
     constructor() { }
     
     getList<Result>() {
-        return this.http.get<Result> ( "https://alex.asudev.korundm.local/asuWEBquarkus/stock/list" )
+        return this.http.get<Result> ( environmentURL.asuweb + environmentPATH.stockList )
     }
     
 }

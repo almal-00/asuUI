@@ -1,11 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { JsonPipe } from '@angular/common';
+import { Observable } from 'rxjs'
 
 import { AsuOkei } from '../entity/asu-okei'
+import { OkeiService } from '../services/okei.service'
+import { MessageService }  from "../services/message.service"
 import { ResultError } from '../entity/result-error'
 import { Result } from '../entity/result'
-import { OkeiService } from '../services/okei.service'
-import { Observable } from 'rxjs'
 
 @Component({
   selector: 'app-okei-list',
@@ -17,6 +18,7 @@ import { Observable } from 'rxjs'
 export class OkeiListComponent {
   
     okeiService : OkeiService = inject (OkeiService);
+    messageService : MessageService = inject ( MessageService )
     
     okeiList : AsuOkei [] = [];
     
@@ -35,5 +37,9 @@ export class OkeiListComponent {
                       );
         
     }
-
+    
+    getMessage(key : string ) : string | undefined  {
+        return this.messageService.getMessage ( key );
+    }
+    
 }

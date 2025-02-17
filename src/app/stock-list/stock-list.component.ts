@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { JsonPipe } from '@angular/common';
 
 import { AsuStock } from '../entity/asu-stock'
+import { MessageService }  from "../services/message.service"
 import { ResultError } from '../entity/result-error'
 import { Result } from '../entity/result'
 import { StockService } from '../services/stock.service'
@@ -17,6 +18,7 @@ import { Observable } from 'rxjs'
 export class StockListComponent {
     
     stockService : StockService = inject (StockService);
+    messageService : MessageService = inject ( MessageService )
     
     stockList : AsuStock [] = [];
     
@@ -34,6 +36,10 @@ export class StockListComponent {
                                }
                       );
         
+    }
+    
+    getMessage(key : string ) : string | undefined  {
+        return this.messageService.getMessage ( key );
     }
 
 }

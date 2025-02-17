@@ -1,8 +1,8 @@
 import { Inject, Injectable, inject } from '@angular/core'
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http'
 import { Observable, tap } from 'rxjs';
-import { Result } from '../entity/result';
 
+import { Result } from '../entity/result';
 import { environmentURL } from '../../environments/environmentURL';
 import { environmentPATH } from '../../environments/environmentPATH';
 

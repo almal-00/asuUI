@@ -19,9 +19,13 @@ export const authTokenInterceptor: HttpInterceptorFn = (req: HttpRequest<any>, n
     //alert ( `Bearer ${token}` )
     
     return next ( addToken(req,token) ).pipe ( catchError ( err => {
-                                                                    if ( err.status === 401 )  {
-                                                                        return refreshAndProceed ( authService, req, next )
+                                                                    switch ( err.status ) {
+                                                                        case 302:
+                                                                            return refreshAndProceed ( authService, req, next )
+                                                                        case 401:
+                                                                            return refreshAndProceed ( authService, req, next )
                                                                     }
+                                                                    
                                                                     return throwError(err);
                                                                  }
                                                        )

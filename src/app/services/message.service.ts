@@ -23,7 +23,7 @@ export class MessageService {
                ) : string | undefined {
         
         if  ( this.mapMessage.get ( key ) === undefined )  {
-            this.mapMessage.set ( key, key )
+            this.mapMessage.set ( key, '' )
             this.http.post<Result> ( environmentURL.asumessage + environmentPATH.getMessage
                                    , JSON.stringify ( { "property" : key
                                                       , "acceptLanguage" : navigator.language + ";q=1.0"

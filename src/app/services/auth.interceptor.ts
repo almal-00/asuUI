@@ -1,9 +1,9 @@
 import { inject } from '@angular/core';
 import { HttpInterceptorFn, HttpRequest, HttpHandlerFn, HttpEvent } from '@angular/common/http';
-import { Observable, tap, catchError, throwError, switchMap, BehaviorSubject, filter } from 'rxjs';
+import { Observable, tap, catchError, throwError, switchMap } from 'rxjs';
 import { AuthService } from './auth.service';
 
-let isRefreshing$ = new BehaviorSubject<boolean>(false)
+let isRefreshing = false
 
 export const authTokenInterceptor: HttpInterceptorFn = (req: HttpRequest<any>, next : HttpHandlerFn) => {
     
@@ -12,7 +12,7 @@ export const authTokenInterceptor: HttpInterceptorFn = (req: HttpRequest<any>, n
     
     if  ( ! token ) return next(req)
     
-    if  ( isRefreshing$.value )  {
+    if  ( isRefreshing )  {
         return refreshAndProceed ( authService, req, next )  
     }
     
@@ -36,34 +36,18 @@ const refreshAndProceed = ( authService : AuthService
                         , req         : HttpRequest<any>
                         , next        : HttpHandlerFn
                         ) => {
-    if  ( ! isRefreshing$.value )  {
-        isRefreshing$.next(true)
+    if  ( ! isRefreshing )  {
+        isRefreshing = true                  
         return authService.refreshAuthToken()
                           .pipe (
                                     switchMap ( res => {
-                                                        
+                                                        isRefreshing = false
                                                         return next(addToken(req,res.access_token))
-                                                                .pipe(
-                                                                        tap ( () => {
-                                                                                        isRefreshing$.next(false)
-                                                                                    }
-                                                                            )
-                                                                     )
                                                        }
                                               )
                                )
     }
-    
-    if  ( req.url.includes('refresh') )  return next ( addToken ( req, authService.token! ) )
-    
-    return  isRefreshing$.pipe (
-                                filter ( isRefreshing => ! isRefreshing )
-                              , switchMap ( res => {
-                                                    return next ( addToken ( req, authService.token! ) )
-                                                   }
-                                          )
-                              )
-    //return  next ( addToken ( req, authService.token! ) )
+    return  next ( addToken ( req, authService.token! ) )
 }
 
 const addToken = ( req : HttpRequest<any>, token : string ) => {

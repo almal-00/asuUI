@@ -1,10 +1,40 @@
-<div class="menu-main-left">
-    <ul style="white-space: nowrap;">{{getMessage('menu.head')}} (<a routerLink="login" routerLinkActive="active"  ariaCurrentWhenActive="page">login</a>)
-        <li style="white-space: nowrap;"><a routerLink="okeiList" routerLinkActive="active"  ariaCurrentWhenActive="page">{{getMessage('menu.phrase.okeiList')}}</a></li>
-        <li style="white-space: nowrap;"><a routerLink="stockList" routerLinkActive="active"  ariaCurrentWhenActive="page">{{getMessage('menu.phrase.stockList')}}</a></li>
-        <li style="white-space: nowrap;"><a routerLink="prodSiteList" routerLinkActive="active"  ariaCurrentWhenActive="page">{{getMessage('menu.phrase.prodSiteList')}}</a></li>
-        <li style="white-space: nowrap;"><a routerLink="home" routerLinkActive="active"  ariaCurrentWhenActive="page">{{getMessage('menu.phrase.home')}}</a></li>
-        <li style="white-space: nowrap;"><a routerLink="about" routerLinkActive="active"  ariaCurrentWhenActive="page">{{getMessage('menu.phrase.about')}}</a></li>
-        <li style="white-space: nowrap;"><a routerLink="logOut" routerLinkActive="active"  ariaCurrentWhenActive="page">{{getMessage('logout')}}</a></li>
-    </ul>
+<h3 class="head">{{getMessage('menu.head')}} (<a routerLink="login" routerLinkActive="active"  ariaCurrentWhenActive="page">login</a>)</h3>
+
+<div>
+    <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
+
+        <mat-nested-tree-node *matTreeNodeDef="let node">
+            <li class="first-level">
+                <div class="mat-tree-node">
+                    <app-menu-cur-node [nodeCurrent]="node"></app-menu-cur-node>
+                </div>
+            </li>
+        </mat-nested-tree-node>
+
+        <mat-nested-tree-node *matTreeNodeDef="let node; when: hasChildren">
+
+            <li class="example-tree-container">
+                <div class="mat-tree-node" [ngSwitch]="node.type">
+                    <button mat-icon-button class="small-icon-button" matTreeNodeToggle
+                            [matTreeNodeToggleRecursive]="recursive"
+                            [attr.aria-label]="'toggle ' + node.item">
+                        <mat-icon [ngStyle]="{'color': myIconColor}" class="icon-display">
+                            <!-- https://www.angularjswiki.com/angular/angular-material-icons-list-mat-icon-list/ -->
+                            {{treeControl.isExpanded(node) ? 'assignment_returned' : 'add_to_queue'}}
+                        </mat-icon>
+                    </button>
+                    <app-menu-cur-node [nodeCurrent]="node"></app-menu-cur-node>
+                </div>
+
+                <ul  class="example-tree-nested-node">
+                    <div  *ngIf="treeControl.isExpanded(node)">
+                        <ng-container matTreeNodeOutlet></ng-container>
+                    </div>
+                </ul>
+
+            </li>
+        </mat-nested-tree-node>
+
+
+    </mat-tree>
 </div>

@@ -48,8 +48,6 @@ package:
     - npm version
     - pwd
     - ls -al
-    - find node_modules -name \*cdk\*
-    - find node_modules -name \*material\*
     - ng build --configuration $CONFIGURATION --base-href /asuUI/ --cross-origin anonymous
     - ls -al dist
     - ls -al dist/asu-ui

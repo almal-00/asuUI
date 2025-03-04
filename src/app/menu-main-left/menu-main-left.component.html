@@ -15,7 +15,8 @@
 
             <li class="example-tree-container">
                 <div class="mat-tree-node" [ngSwitch]="node.type">
-                    <button mat-icon-button class="small-icon-button" matTreeNodeToggle
+                    <button mat-icon-button mat-small-icon-button
+                            matTreeNodeToggle
                             [matTreeNodeToggleRecursive]="recursive"
                             [attr.aria-label]="'toggle ' + node.item">
                         <mat-icon [ngStyle]="{'color': myIconColor}" class="icon-display">

@@ -6,6 +6,8 @@ import { MatIconModule } from '@angular/material/icon'
 import { MatButtonModule } from '@angular/material/button'
 import { NgIf, NgSwitch, NgStyle } from "@angular/common"
 
+import { MatIconButtonSizesModule } from 'mat-icon-button-sizes';
+
 import { MessageService }  from "../services/message.service"
 import { MenuCurNode } from "../menu-cur-node/menu-cur-node.component"
 import { menuASU, MenuNode } from '../../environments/menuASU'
@@ -16,6 +18,7 @@ import { menuASU, MenuNode } from '../../environments/menuASU'
                         , MatTreeModule, MatIconModule, MatButtonModule
                         , NgIf, NgSwitch, NgStyle
                         , MenuCurNode
+                        , MatIconButtonSizesModule
                         ]
              , templateUrl: './menu-main-left.component.html'
              , styleUrl: './menu-main-left.component.css'

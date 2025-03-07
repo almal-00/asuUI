@@ -1,16 +1,8 @@
-<span [ngSwitch]="nodeCurrent.type" style="white-space: nowrap;">
+<nav [ngSwitch]="nodeCurrent.route" style="white-space: nowrap;">
     <div *ngSwitchCase="'compNameSearch'">{{getMessage(nodeCurrent.item)}}</div>
-    <span *ngSwitchCase="'compNameSearchForm'">
-        <form style="border: 1px solid;border-radius: 10px;padding: 5px;">
-            <input  type="text">
-            <br/>
-            <input type="button" value="{{getMessage('menu.phrase.compSearch.name')}}" class="addsubmit">
-            <br/>
-            <input type="button" value="{{getMessage('menu.phrase.compSearch.pos')}}" class="addsubmit">
-        </form>
-    </span>
-    <a *ngSwitchDefault routerLink="{{nodeCurrent.type}}" routerLinkActive="active"  ariaCurrentWhenActive="page" style="text-decoration: none;">{{getMessage(nodeCurrent.item)}}</a>
-</span>
+    <span *ngSwitchCase="'compNameSearchForm'">{{compNameSearchForm}}</span>
+    <a *ngSwitchDefault routerLink="{{nodeCurrent.route}}" routerLinkActive="active"  ariaCurrentWhenActive="page" style="text-decoration: none;">{{getMessage(nodeCurrent.item)}}</a>
+</nav>
 
 
 <!--

@@ -46,10 +46,10 @@ export class MenuMainLeftComponent {
     }
     
     getChildren = (node: MenuNode) => {
-        return node.children;
+        return node.childMenuNodeList;
     };
 
     hasChildren = (index: number, node: MenuNode) => {
-        return node.children.value.length > 0;
+        return node.childMenuNodeList.value.length > 0;
     }
 }

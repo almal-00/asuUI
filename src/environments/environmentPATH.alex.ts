@@ -8,5 +8,6 @@ export const environmentPATH = {
 
 ,   getMessage : "/message/get"
     
-    
+,   rootMenu : "/menu/root/4"
+
 };

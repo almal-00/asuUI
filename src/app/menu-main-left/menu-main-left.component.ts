@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core'
+import { Component, inject, OnInit } from '@angular/core'
 import { RouterLink } from '@angular/router'
 import { NestedTreeControl } from '@angular/cdk/tree'
 import { MatTreeNestedDataSource, MatTreeModule } from '@angular/material/tree'
@@ -9,8 +9,11 @@ import { NgIf, NgSwitch, NgStyle } from "@angular/common"
 import { MatIconButtonSizesModule } from 'mat-icon-button-sizes';
 
 import { MessageService }  from "../services/message.service"
+import { MenuService }  from "../services/menu.service"
 import { MenuCurNode } from "../menu-cur-node/menu-cur-node.component"
 import { menuASU, MenuNode } from '../../environments/menuASU'
+import { Result }  from "../entity/result"
+import { ResultError }  from "../entity/result-error"
 
 @Component ( { selector: 'app-menu-main-left'
              , standalone: true
@@ -24,7 +27,7 @@ import { menuASU, MenuNode } from '../../environments/menuASU'
              , styleUrl: './menu-main-left.component.css'
              }
            )
-export class MenuMainLeftComponent {
+export class MenuMainLeftComponent implements OnInit {
     
     dataSource: MatTreeNestedDataSource<MenuNode>
     menuHeight : string = "200px"
@@ -35,11 +38,30 @@ export class MenuMainLeftComponent {
     constructor ( )  {
 
          this.dataSource = new MatTreeNestedDataSource();
-         this.dataSource.data = menuASU;
+         //this.dataSource.data = menuASU;
          this.treeControl = new NestedTreeControl<MenuNode>(this.getChildren);
-     }
-    
+    }
+     
     messageService : MessageService = inject ( MessageService )
+    menuService : MenuService = inject ( MenuService )
+    
+    ngOnInit(): void {
+         
+        
+        this.menuService
+            .getRootMenu<Result>()
+            .subscribe ( res => {
+                                if  ( res.errorList.length == 0 )  this.dataSource.data = res.objectList
+                                else  {
+                                     console.log ( res.errorList.map(function(o: any) {
+                                         return new ResultError ( o.message, o.argList );
+                                     }) )
+                                }
+                               }
+                      );
+    
+    
+    }
     
     getMessage(key : string ) : string | undefined  {
         return this.messageService.getMessage ( key );

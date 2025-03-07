@@ -7,5 +7,7 @@ export const environmentPATH = {
 ,   grpCompList     : "/grpComp/list"
 
 ,   getMessage : "/message/get"
+
+,   rootMenu : "/menu/root/4"
         
 };

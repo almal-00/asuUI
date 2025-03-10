@@ -11,7 +11,7 @@ export class MenuNodeType {
 }
 export class MenuNode {
 
-    childMenuNodeList: BehaviorSubject<MenuNode[]>
+    childs: BehaviorSubject<MenuNode[]>
 
     constructor ( public id                 : number
                 , public item               : string
@@ -20,9 +20,10 @@ export class MenuNode {
                 , public ord                : number
                 , public route              : string
                 , public fnames             : string
-                , childMenuNodeList?                 : MenuNode[]
+                , public childMenuNodeList  : MenuNode[]
                 )  {
-      this.childMenuNodeList = new BehaviorSubject ( childMenuNodeList === undefined ? [] : childMenuNodeList )
+                    
+        this.childs = new BehaviorSubject ( childMenuNodeList )
     }
 }
 
@@ -64,9 +65,9 @@ export const menuASU = [ new MenuNode ( 0, 'menu.phrase.projectList' , new MenuN
                                                          , ''
                                                          , []
                                                          )
-                                         , new MenuNode ( 0, 'menu.phrase.compOnStocks', new MenuNodeType(1,1,''), 0, 0, '', '' )
-                                         , new MenuNode ( 0, 'menu.phrase.compInOrder' , new MenuNodeType(1,1,''), 0, 0, '', '' )
-                                         , new MenuNode ( 0, 'menu.phrase.compInMerges', new MenuNodeType(1,1,''), 0, 0, '', '' )
+                                         , new MenuNode ( 0, 'menu.phrase.compOnStocks', new MenuNodeType(1,1,''), 0, 0, '', '', [] )
+                                         , new MenuNode ( 0, 'menu.phrase.compInOrder' , new MenuNodeType(1,1,''), 0, 0, '', '', [] )
+                                         , new MenuNode ( 0, 'menu.phrase.compInMerges', new MenuNodeType(1,1,''), 0, 0, '', '', [] )
                                          ]
                                        )
                        , new MenuNode ( 0, 'menu.phrase.about', new MenuNodeType(1,1,''), 0, 0, 'about',  '', [] )

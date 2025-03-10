@@ -47,11 +47,19 @@ export class MenuMainLeftComponent implements OnInit {
     
     ngOnInit(): void {
          
-        
+        // this.dataSource.data = menuASU
+         
         this.menuService
             .getRootMenu<Result>()
             .subscribe ( res => {
-                                if  ( res.errorList.length == 0 )  this.dataSource.data = res.objectList
+                                if  ( res.errorList.length == 0 )  {
+                                    //this.dataSource.data = res.objectList
+                                    console.log ( "MENU OK ! res.objectList.length = " + res.objectList.length )
+                                    if  ( res.objectList.length > 0 )  {
+                                        console.log ( "MENU OK ! res.objectList[0].childs = " + res.objectList[0].childMenuNodeList )
+                                        this.dataSource.data = res.objectList[0].childMenuNodeList
+                                    }
+                                }
                                 else  {
                                      console.log ( res.errorList.map(function(o: any) {
                                          return new ResultError ( o.message, o.argList );
@@ -59,7 +67,7 @@ export class MenuMainLeftComponent implements OnInit {
                                 }
                                }
                       );
-    
+         
     
     }
     
@@ -68,10 +76,11 @@ export class MenuMainLeftComponent implements OnInit {
     }
     
     getChildren = (node: MenuNode) => {
-        return node.childMenuNodeList;
+        return node.childs;
     };
-
+    
     hasChildren = (index: number, node: MenuNode) => {
-        return node.childMenuNodeList.value.length > 0;
+        //return node.childs !== undefined && node.childs.value.length > 0;
+        return node.childMenuNodeList !== undefined && node.childMenuNodeList.length > 0;
     }
 }

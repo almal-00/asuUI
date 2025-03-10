@@ -2,6 +2,6 @@ import { ResultError } from "./result-error"
 
 export class Result {
     
-    objectList : [] = []
+    objectList : any[] = []
     errorList : ResultError [] = []
 }

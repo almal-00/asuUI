@@ -27,4 +27,9 @@ export class MenuCurNode {
     getMessage(key : string ) : string | undefined  {
         return this.messageService.getMessage ( key );
     }
+    
+    getChildrenSize () {
+        if  ( this.nodeCurrent.childMenuNodeList == undefined )  return -1;
+        return this.nodeCurrent.childMenuNodeList.length;
+    };
 }

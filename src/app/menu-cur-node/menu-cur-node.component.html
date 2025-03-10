@@ -1,7 +1,11 @@
-<nav [ngSwitch]="nodeCurrent.route" style="white-space: nowrap;">
-    <div *ngSwitchCase="'compNameSearch'">{{getMessage(nodeCurrent.item)}}</div>
-    <span *ngSwitchCase="'compNameSearchForm'">{{compNameSearchForm}}</span>
+<nav [ngSwitch]="nodeCurrent.menuNodeType.code" style="white-space: nowrap;">
+    <div *ngSwitchCase="1">{{getMessage(nodeCurrent.item)}} ({{getChildrenSize()}})</div>
+    <a   *ngSwitchCase="2" routerLink="{{nodeCurrent.route}}" routerLinkActive="active"  ariaCurrentWhenActive="page" style="text-decoration: none;">{{getMessage(nodeCurrent.item)}} ({{getChildrenSize()}})</a>
+    <div *ngSwitchDefault> default </div>
+    <!--
+    <span *ngSwitchCase="'compNameSearchForm'"><app-comp-name-search></app-comp-name-search></span>
     <a *ngSwitchDefault routerLink="{{nodeCurrent.route}}" routerLinkActive="active"  ariaCurrentWhenActive="page" style="text-decoration: none;">{{getMessage(nodeCurrent.item)}}</a>
+    -->
 </nav>
 
 

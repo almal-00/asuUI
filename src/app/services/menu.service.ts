@@ -16,6 +16,6 @@ export class MenuService {
     constructor() { }
     
     getRootMenu<Result>() {
-        return this.http.get<Result> ( environmentURL.asuweb + environmentPATH.rootMenu )
+        return this.http.get<Result> ( environmentURL.asumenu + environmentPATH.rootMenu )
     }
 }

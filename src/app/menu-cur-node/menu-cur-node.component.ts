@@ -29,7 +29,13 @@ export class MenuCurNode {
     }
     
     getChildrenSize () {
-        if  ( this.nodeCurrent.childMenuNodeList == undefined )  return -1;
-        return this.nodeCurrent.childMenuNodeList.length;
+        //if  ( this.nodeCurrent.childMenuNodeList == undefined )  return -1;
+        //return this.nodeCurrent.childMenuNodeList.length;
+        if  ( this.nodeCurrent.childs == undefined )  return -1;
+        return this.nodeCurrent.childs.value.length;
+    };
+    
+    getParent () {
+        return  this.nodeCurrent.parentMenuNodeID;
     };
 }

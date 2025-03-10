@@ -11,7 +11,7 @@ import { MatIconButtonSizesModule } from 'mat-icon-button-sizes';
 import { MessageService }  from "../services/message.service"
 import { MenuService }  from "../services/menu.service"
 import { MenuCurNode } from "../menu-cur-node/menu-cur-node.component"
-import { menuASU, MenuNode } from '../../environments/menuASU'
+import { MenuNode, MenuNodeType } from '../../environments/menuASU'
 import { Result }  from "../entity/result"
 import { ResultError }  from "../entity/result-error"
 
@@ -29,16 +29,14 @@ import { ResultError }  from "../entity/result-error"
            )
 export class MenuMainLeftComponent implements OnInit {
     
-    dataSource: MatTreeNestedDataSource<MenuNode>
-    menuHeight : string = "200px"
-    recursive: boolean = false
-    treeControl: NestedTreeControl<MenuNode>
+    dataSource  : MatTreeNestedDataSource<MenuNode>
+    menuHeight  : string = "200px"
+    recursive   : boolean = false
+    treeControl : NestedTreeControl<MenuNode>
     myIconColor : string = "green"
     
-    constructor ( )  {
-
+    constructor ()  {
          this.dataSource = new MatTreeNestedDataSource();
-         //this.dataSource.data = menuASU;
          this.treeControl = new NestedTreeControl<MenuNode>(this.getChildren);
     }
      
@@ -47,19 +45,10 @@ export class MenuMainLeftComponent implements OnInit {
     
     ngOnInit(): void {
          
-        // this.dataSource.data = menuASU
-         
         this.menuService
             .getRootMenu<Result>()
             .subscribe ( res => {
-                                if  ( res.errorList.length == 0 )  {
-                                    //this.dataSource.data = res.objectList
-                                    console.log ( "MENU OK ! res.objectList.length = " + res.objectList.length )
-                                    if  ( res.objectList.length > 0 )  {
-                                        console.log ( "MENU OK ! res.objectList[0].childs = " + res.objectList[0].childMenuNodeList )
-                                        this.dataSource.data = res.objectList[0].childMenuNodeList
-                                    }
-                                }
+                                if  ( res.errorList.length == 0 )  this.curNode ( res.objectList[0] );
                                 else  {
                                      console.log ( res.errorList.map(function(o: any) {
                                          return new ResultError ( o.message, o.argList );
@@ -67,8 +56,33 @@ export class MenuMainLeftComponent implements OnInit {
                                 }
                                }
                       );
-         
+    }
     
+    /* Формирование текущего узла меню. */
+    curNode ( menuNode          : MenuNode
+            , parentMenuNode?   : MenuNode
+            )  {
+        
+        let curMenuNodeList : MenuNode[] = []         
+        for ( let i = 0; i < menuNode.childMenuNodeList.length; i++ )  {
+            let o : any = menuNode.childMenuNodeList[i];
+            let  curMenuNode : MenuNode = new MenuNode ( o.id
+                                                        , o.item
+                                                        , new MenuNodeType ( o.menuNodeType.id
+                                                                            , o.menuNodeType.code
+                                                                            , o.menuNodeType.name
+                                                                            )
+                                                        , o.parentMenuNodeID
+                                                        , o.ord
+                                                        , o.route
+                                                        , o.fnames
+                                                        , []
+                                                        )
+            curMenuNodeList.push ( curMenuNode ); 
+            if  ( parentMenuNode != null )  parentMenuNode.childMenuNodeList.push (curMenuNode);            
+            this.curNode ( menuNode.childMenuNodeList[i], curMenuNode );
+        }    
+        if  ( parentMenuNode == null )  this.dataSource.data = curMenuNodeList
     }
     
     getMessage(key : string ) : string | undefined  {
@@ -80,7 +94,6 @@ export class MenuMainLeftComponent implements OnInit {
     };
     
     hasChildren = (index: number, node: MenuNode) => {
-        //return node.childs !== undefined && node.childs.value.length > 0;
-        return node.childMenuNodeList !== undefined && node.childMenuNodeList.length > 0;
+        return node.childs !== undefined && node.childs.value.length > 0;
     }
 }

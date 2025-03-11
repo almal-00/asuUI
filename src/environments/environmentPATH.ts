@@ -5,6 +5,7 @@ export const environmentPATH = {
 ,   okeiList        : "/okei/list" 
 ,   plantList       : "/plant/list" 
 ,   grpCompList     : "/grpComp/list"
+,   userName        : "/user/list/{username}"
 
 ,   getMessage : "/message/get"
 

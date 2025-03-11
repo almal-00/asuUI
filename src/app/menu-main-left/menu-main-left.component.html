@@ -1,4 +1,4 @@
-<h3 class="head">{{getMessage('menu.head')}} (<a routerLink="login" routerLinkActive="active"  ariaCurrentWhenActive="page">login</a>)</h3>
+<h3 class="head">{{getMessage('menu.head')}} <a routerLink="userInfo" routerLinkActive="active" [queryParams]="{userID: user.id}"  ariaCurrentWhenActive="page">{{user.oficialName}}</a></h3>
 
 <div>
     <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">

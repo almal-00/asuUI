@@ -5,13 +5,17 @@ import { MatTreeNestedDataSource, MatTreeModule } from '@angular/material/tree'
 import { MatIconModule } from '@angular/material/icon'
 import { MatButtonModule } from '@angular/material/button'
 import { NgIf, NgSwitch, NgStyle } from "@angular/common"
+import { jwtDecode, JwtPayload } from "jwt-decode";
 
 import { MatIconButtonSizesModule } from 'mat-icon-button-sizes';
 
-import { MessageService }  from "../services/message.service"
-import { MenuService }  from "../services/menu.service"
-import { MenuCurNode } from "../menu-cur-node/menu-cur-node.component"
+import { AuthService }      from "../services/auth.service"
+import { MessageService }   from "../services/message.service"
+import { MenuService }      from "../services/menu.service"
+import { UserService }      from "../services/user.service"
+import { MenuCurNode }      from "../menu-cur-node/menu-cur-node.component"
 import { MenuNode, MenuNodeType } from '../../environments/menuASU'
+import { AsuUser }  from "../entity/asu-user"
 import { Result }  from "../entity/result"
 import { ResultError }  from "../entity/result-error"
 
@@ -34,17 +38,42 @@ export class MenuMainLeftComponent implements OnInit {
     recursive   : boolean = false
     treeControl : NestedTreeControl<MenuNode>
     myIconColor : string = "green"
+    user        : AsuUser = new AsuUser ( 0, '', '', false, '', '', '', '', 0, '' )
     
     constructor ()  {
          this.dataSource = new MatTreeNestedDataSource();
          this.treeControl = new NestedTreeControl<MenuNode>(this.getChildren);
     }
      
-    messageService : MessageService = inject ( MessageService )
-    menuService : MenuService = inject ( MenuService )
+    authService     : AuthService = inject ( AuthService )
+    messageService  : MessageService = inject ( MessageService )
+    menuService     : MenuService = inject ( MenuService )
+    userService     : UserService = inject ( UserService )
     
     ngOnInit(): void {
          
+        // this.user = this.authService.token == null ? "" : window.atob(this.authService.token)
+        if  ( this.authService.token != null )  {
+            let jwt : JwtPayload = jwtDecode<JwtPayload>(this.authService.token)
+            this.userService
+                .getList<Result> ( jwt.sub! )
+                .subscribe ( res => {
+                                    if  ( res.errorList.length == 0 )  {
+                                        this.user = res.objectList.map ( function(o: any) {
+                                                                                            return new AsuUser ( o.id, o.username, o.samaccountname, o.valid, o.pass, o.firstname, o.surname, o.secondname, o.tcr, o.oficialName )
+                                                                                           }
+                                                                        )[0]
+                                        
+                                    }
+                                    else  {
+                                         console.log ( res.errorList.map(function(o: any) {
+                                             return new ResultError ( o.message, o.argList );
+                                         }) )
+                                    }
+                                   }
+                          )
+        }
+        
         this.menuService
             .getRootMenu<Result>()
             .subscribe ( res => {

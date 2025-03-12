@@ -15,7 +15,7 @@ export class MenuService {
 
     constructor() { }
     
-    getRootMenu<Result>() {
-        return this.http.get<Result> ( environmentURL.asumenu + environmentPATH.rootMenu )
+    getRootMenu<Result>( userID : number) {
+        return this.http.get<Result> ( environmentURL.asumenu + environmentPATH.rootMenu.replaceAll(/{userID}/gi, "" + userID ) )
     }
 }

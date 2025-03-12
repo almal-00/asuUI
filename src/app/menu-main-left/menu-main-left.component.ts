@@ -63,28 +63,29 @@ export class MenuMainLeftComponent implements OnInit {
                                                                                             return new AsuUser ( o.id, o.username, o.samaccountname, o.valid, o.pass, o.firstname, o.surname, o.secondname, o.tcr, o.oficialName )
                                                                                            }
                                                                         )[0]
-                                        
+                                        /* загрузка меню*/
+                                        this.menuService
+                                            .getRootMenu<Result>(this.user.id)
+                                            .subscribe ( result => {
+                                                                    if  ( result.errorList.length == 0 )  this.curNode ( result.objectList[0] );
+                                                                    else  {
+                                                                         console.log ( result.errorList.map(function(o: any) {
+                                                                             return new ResultError ( o.message, o.argList );
+                                                                         }) )
+                                                                      }
+                                                                  }
+                                                      )                 
                                     }
                                     else  {
                                          console.log ( res.errorList.map(function(o: any) {
-                                             return new ResultError ( o.message, o.argList );
+                                             return new ResultError ( o.message, o.argList )
                                          }) )
                                     }
                                    }
                           )
         }
         
-        this.menuService
-            .getRootMenu<Result>()
-            .subscribe ( res => {
-                                if  ( res.errorList.length == 0 )  this.curNode ( res.objectList[0] );
-                                else  {
-                                     console.log ( res.errorList.map(function(o: any) {
-                                         return new ResultError ( o.message, o.argList );
-                                     }) )
-                                }
-                               }
-                      );
+        
     }
     
     /* Формирование текущего узла меню. */

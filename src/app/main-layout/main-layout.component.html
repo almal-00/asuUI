@@ -6,14 +6,20 @@
                        [style.right]="menuTopRight"
                        [style.top]="menuTopTop"
                        [style.height]="menuTopHeight"
-    ></app-menu-main-top>
+                       [@slideInOutMenuLeft]="menuTopLeftState"
+                       [@slideInOutMenuRight]="menuTopRightState"
+    ></app-menu-main-top> 
     
-    <!-- левая менюшка -->
-    <app-menu-main-left-manage (mouseenter)="toggleLeftMenu()"></app-menu-main-left-manage>
+    
+    <div class="menuLeftManage"></div>
+    <!-- левая менюшка 
+    <app-menu-main-left-manage (mouseenter)="toggleLeftMenu()"></app-menu-main-left-manage>-->
+    
     <app-menu-main-left [style.left]="menuLeftLeft"
                         [style.width]="menuLeftWidth"
                         [style.top]="menuLeftTop"
                         [style.bottom]="menuLeftBottom"
+                        [@slideInOutMenuLeft]="menuLeftState"
     ></app-menu-main-left>   
     
     <!-- окно вывода информации -->
@@ -21,7 +27,10 @@
                      [style.top]="mainArreaTop"
                      [style.right]="mainArreaRight"
                      [style.bottom]="mainArreaBottom"
-    ></app-main-arrea>      
+                     style="overflow-y: scroll;height:100vh;" 
+                     [@slideInOutMenuLeft]="mainArreaLeftState"
+                     [@slideInOutMenuRight]="mainArreaRightState"
+    ></app-main-arrea>   <!-- для  ^^^ автоматического скроллинга вывода всей инфы -->    
     
     <!-- правая менюшка -->
     <app-menu-main-right-manage (mouseenter)="toggleRightMenu()"></app-menu-main-right-manage>
@@ -29,15 +38,16 @@
                          [style.width]="menuRightWidth"
                          [style.top]="menuRightTop"
                          [style.bottom]="menuRightBottom"
+                         [@slideInOutMenuRight]="menuRightState"
     ></app-menu-main-right>
-
-    <!-- нижняя менюшка -->
+    
+    <!-- нижняя менюшка 
     <app-menu-main-bottom-manage (mouseenter)="toggleBottomMenu()"></app-menu-main-bottom-manage>
     <app-menu-main-bottom [style.left]="menuBottomLeft"
                           [style.right]="menuBottomRight"
                           [style.bottom]="menuBottomBottom"
                           [style.height]="menuBottomHeight"
-    ></app-menu-main-bottom>
+    ></app-menu-main-bottom> -->
     
 </div>
 

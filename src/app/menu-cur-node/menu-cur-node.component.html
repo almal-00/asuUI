@@ -1,6 +1,6 @@
 <nav [ngSwitch]="nodeCurrent.menuNodeType.code" style="white-space: nowrap;">
-    <nav *ngSwitchCase="1">{{getMessage(nodeCurrent.item)}}</nav>
-    <a   *ngSwitchCase="2" routerLink="{{nodeCurrent.route}}" routerLinkActive="active"  ariaCurrentWhenActive="page" style="text-decoration: none;">{{getMessage(nodeCurrent.item)}}</a>
+    <nav *ngSwitchCase="1" style="color:black;">{{getMessage(nodeCurrent.item)}}</nav>
+    <a   *ngSwitchCase="2" routerLink="{{nodeCurrent.route}}" routerLinkActive="active"  ariaCurrentWhenActive="page" style="text-decoration: none;color: black;">{{getMessage(nodeCurrent.item)}}</a>
     <nav *ngSwitchCase="3">
         <nav [ngSwitch]="nodeCurrent.route" style="white-space: nowrap;">
             <nav *ngSwitchCase="'compNameSearchForm'"><app-comp-name-search></app-comp-name-search></nav>

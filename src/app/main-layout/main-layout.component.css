@@ -1,0 +1,26 @@
+:host {
+    --result-background-color: #fdf5e6;
+    --leftPosition: 500px;
+    
+    background: var(--result-background-color);
+}
+
+.menuLeftManage {
+    display: block;
+    position: fixed;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    width: 10px;
+    height: 50px;
+    font-size: 0;
+    text-indent: -9999px;
+    cursor: pointer;
+    outline: none;
+    background: lime;
+    border: 1px solid red;
+    border-radius: 5px 1px 5px 1px;
+    top: 40px;
+    left: var(--leftPosition);
+    z-index: 10000;
+}

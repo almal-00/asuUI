@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core'
+import { Component, inject, OnInit, ElementRef } from '@angular/core'
 import { RouterLink } from '@angular/router'
 import { NestedTreeControl } from '@angular/cdk/tree'
 import { MatTreeNestedDataSource, MatTreeModule } from '@angular/material/tree'
@@ -40,9 +40,10 @@ export class MenuMainLeftComponent implements OnInit {
     myIconColor : string = "green"
     user        : AsuUser = new AsuUser ( 0, '', '', false, '', '', '', '', 0, '' )
     
-    constructor ()  {
+    constructor ( private elementRef : ElementRef )  {
          this.dataSource = new MatTreeNestedDataSource();
          this.treeControl = new NestedTreeControl<MenuNode>(this.getChildren);
+         
     }
      
     authService     : AuthService = inject ( AuthService )

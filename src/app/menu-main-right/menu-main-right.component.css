@@ -14,4 +14,7 @@
         
     border: 1px solid var(--border-color);
     border-radius: 5px;
+    
+    overflow-y: scroll; /* для  автоматического скроллинга */
+    height:100vh;
 }

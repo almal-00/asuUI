@@ -88,7 +88,7 @@ export class ModulesFoundProdComponent implements OnInit {
             this.router.createUrlTree ( [location.pathname.substring(0,location.pathname.indexOf("/",1)) +  '/packingHistory/' + moduleID] )
         )
 
-        window.open ( url, '_blank' )
+        window.open ( "https://alex.asudev.korundm.local/" + url )
     }
     
 }

@@ -1,25 +1,29 @@
 import { RouterModule, Routes } from '@angular/router';
 
-import { LoginPageComponent }        from './login-page/login-page.component';
-import { MainLayoutComponent }        from './main-layout/main-layout.component';
-import { HomeComponent }        from './home/home.component';
-import { OkeiListComponent }    from './okei-list/okei-list.component';
-import { StockListComponent }    from './stock-list/stock-list.component';
+import { LoginPageComponent }       from './login-page/login-page.component';
+import { MainLayoutComponent }      from './main-layout/main-layout.component';
+import { HomeComponent }            from './home/home.component';
+import { OkeiListComponent }        from './okei-list/okei-list.component';
+import { ModulesFoundComponent }    from './modules-found/modules-found.component';
+import { PackingHistoryComponent }  from './packing-history/packing-history.component';
+import { StockListComponent }       from './stock-list/stock-list.component';
 import { ProdSiteListComponent }    from './prod-site-list/prod-site-list.component';
-import { AboutComponent }       from './about/about.component';
-import { NotFoundComponent }    from './not-found/not-found.component';
-import { canActivateAuth }    from './services/access.guard';
+import { AboutComponent }           from './about/about.component';
+import { NotFoundComponent }        from './not-found/not-found.component';
+import { canActivateAuth }          from './services/access.guard';
 
 export const routes: Routes = [ { path: 'login', component: LoginPageComponent }
                               , { path: ''
                                 , component: MainLayoutComponent
-                                , children: [ { path: ''         , component: HomeComponent }
-                                            , { path: 'okeiList' , component: OkeiListComponent }
-                                            , { path: 'stockList', component: StockListComponent }
-                                            , { path: 'prodSiteList', component: ProdSiteListComponent }
-                                            , { path: 'home'     , component: HomeComponent }
-                                            , { path: 'about'    , component: AboutComponent }
-                                            , { path: '**'       , component: NotFoundComponent }
+                                , children: [ { path: ''                , component: HomeComponent }
+                                            , { path: 'okeiList'        , component: OkeiListComponent }
+                                            , { path: 'stockList'       , component: StockListComponent }
+                                            , { path: 'prodSiteList'    , component: ProdSiteListComponent }
+                                            , { path: 'home'            , component: HomeComponent }
+                                            , { path: 'about'           , component: AboutComponent }
+                                            , { path: 'modulesFound'    , component: ModulesFoundComponent }
+                                            , { path: 'packingHistory/:moduleID'    , component: PackingHistoryComponent }
+                                            , { path: '**'              , component: NotFoundComponent }
                                             ]
                                 , canActivate : [canActivateAuth]
                                 }

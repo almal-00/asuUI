@@ -10,5 +10,13 @@ export const environmentPATH = {
 ,   getMessage : "/message/get"
 
 ,   rootMenu : "/menu/root/{userID}"
+
+,   slGetModuleList       : "/sl/moduleList/{userID}"
+,   slGetModuleListSize   : "/sl/moduleListSize/{userID}"
+,   slSetModuleList       : "/sl/moduleList/{userID}"
+,   slDeleteModule        : "/sl/module?{IDList}"
+
+,   aggregateGetModuleFoundList  : "/aggregate/asumodule/list/found/{userID}"
+
         
 };

@@ -1,4 +1,7 @@
 :host {
+    
+    grid-area: menuRight;
+    
     --border-color: red;
     --result-background-color: #fdf5e6;
     --menu-background-color: #ddd5c6;
@@ -8,13 +11,17 @@
 
     background: var(--result-background-color);
     color: #000;
-    position: fixed; /* absolute или fixed: влияет на вертикальный скроллинг */
+    /*
+    position: fixed;  absolute или fixed: влияет на вертикальный скроллинг
     z-index: 999;
+     */
     font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
         
     border: 1px solid var(--border-color);
     border-radius: 5px;
     
     overflow-y: scroll; /* для  автоматического скроллинга */
+    /*
     height:100vh;
+    */
 }

@@ -1,26 +1,71 @@
 :host {
-    --result-background-color: #fdf5e6;
-    --leftPosition: 500px;
-    
     background: var(--result-background-color);
+    
+    
 }
 
-.menuLeftManage {
+.mainLayout {
+    background: var(--result-background-color);
+    /* --gridTemplateColumns : 200px auto 100px; первоначальное значение устанавливается в ts */
+    
+    display: grid;
+    /*grid-template-columns: var(--gridTemplateColumns);*/
+    grid-template-rows: var(--gridTemplateRows);
+    transition: 1000ms;
+    grid-template-areas: "menuLeft menuTop    menuRight"
+                         "menuLeft mainArrea  menuRight"
+                         "menuLeft menuBottom menuRight";
+    gap        : 5px;
+    height     : 100vh;
+    
+    
+    /*
+    grid-auto-rows: 50px;
+    align-content: stretch;
+    align-items: stretch;
+    border: 1px solid red;
+    border-radius: 5px;
+    overflow   : auto;
+    max-height : 100vh;
+    */
+}
+
+.menuLeftManageFixed {
     display: block;
     position: fixed;
     overflow: hidden;
     margin: 0;
     padding: 0;
     width: 10px;
-    height: 50px;
+    height: 20px;
     font-size: 0;
     text-indent: -9999px;
     cursor: pointer;
     outline: none;
-    background: lime;
+    background: var(--slideBackGround);
     border: 1px solid red;
-    border-radius: 5px 1px 5px 1px;
+    border-radius: 5px 5px 5px 5px;
+    top: 0px;
+    left: 0px;
+    z-index: 10001;
+}
+
+.menuLeftManageDrag {
+    display: block;
+    position: fixed;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    width: 10px;
+    height: 20px;
+    font-size: 0;
+    text-indent: -9999px;
+    cursor: pointer;
+    outline: none;
+    background: var(--slideBackGround);
+    border: 1px solid red;
+    border-radius: 5px 5px 5px 5px;
     top: 40px;
-    left: var(--leftPosition);
+    left: var(--leftPosition); /* --leftPosition задаётся в ts ngOnInit*/
     z-index: 10000;
 }

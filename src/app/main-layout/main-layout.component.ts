@@ -1,5 +1,6 @@
-import { Component, OnInit, ElementRef, inject } from '@angular/core';
+import { Component, OnInit, ElementRef, inject, signal } from '@angular/core';
 import { trigger, state, style, transition, animate, query, animateChild, group, keyframes } from '@angular/animations'; // all https://angular.dev/guide/animations#animations-api-summary
+import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup } from '@angular/cdk/drag-drop';
 
 import { MenuMainLeftComponent }            from '../menu-main-left/menu-main-left.component';
 import { MenuMainLeftManageComponent }      from '../menu-main-left-manage/menu-main-left-manage.component';
@@ -19,6 +20,7 @@ import { MainArreaComponent }               from '../main-arrea/main-arrea.compo
                               , MenuMainTopManageComponent,    MenuMainTopComponent
                               , MenuMainBottomManageComponent, MenuMainBottomComponent
                               , MainArreaComponent
+                              , CdkDrag
                               ]
               , animations  : [ trigger ( 'routeAnimations'
                                        , [ transition ( 'HomePage <=> AboutPage'
@@ -85,13 +87,13 @@ import { MainArreaComponent }               from '../main-arrea/main-arrea.compo
                                        )
                               , trigger ( 'slideInOutMenuLeft'
                                        , [ state ( 'inMenuLeft' , style({transform: 'translate3d(0     , 0, 0)'}) )
-                                         , state ( 'outMenuLeft', style({transform: 'translate3d(-500px, 0, 0)'}) )
+                                         , state ( 'outMenuLeft', style({transform: 'translate3d(' + '-1000' + 'px, 0, 0)'}) )
                                          , transition ( 'inMenuLeft => outMenuLeft'
                                                     , animate ( '400ms'
-                                                             , keyframes ( [
-                                                                            style({ left: '0px'   , offset: 0   })
-                                                                          , style({ left: '-250px', offset: 0.5 })
-                                                                          , style({ left: '-500px', offset: 1   })
+                                                              , keyframes ( [
+                                                                            style({ right: '0px'   , offset: 0   })
+                                                                          , style({ right: '-500px', offset: 0.5 })
+                                                                          , style({ right: '-1000px', offset: 1   })
                                                                           ]
                                                                          )
                                                              )
@@ -103,8 +105,8 @@ import { MainArreaComponent }               from '../main-arrea/main-arrea.compo
                                                     , animate ( '400ms'
                                                               , keyframes ( [
                                                                             style({ left: '0px'   , offset: 0   })
-                                                                          , style({ left: '250px', offset: 0.5 })
-                                                                          , style({ left: '500px', offset: 1   })
+                                                                          , style({ left: '500px', offset: 0.5 })
+                                                                          , style({ left: '1000px', offset: 1   })
                                                                           ]
                                                                          )
                                                               )
@@ -112,8 +114,8 @@ import { MainArreaComponent }               from '../main-arrea/main-arrea.compo
                                          , transition ( 'inArreaLeft => outArreaLeft'
                                                     , animate ( '400ms'
                                                              , keyframes ( [
-                                                                            style({ left: '500px'   , offset: 0   })
-                                                                          , style({ left: '250px', offset: 0.5 })
+                                                                            style({ left: '1000px'   , offset: 0   })
+                                                                          , style({ left: '500px', offset: 0.5 })
                                                                           , style({ left: '0px', offset: 1   })
                                                                           ]
                                                                          )
@@ -157,21 +159,72 @@ import { MainArreaComponent }               from '../main-arrea/main-arrea.compo
                                                     )
                                          ]
                                       )
+                              , trigger ( 'slideMenuLeft'
+                                       , [ state ( 'wide'  , style ( { gridTemplateColumns : '600px auto 100px' } ) )
+                                         , state ( 'narrow', style ( { gridTemplateColumns : '200px auto 100px' } ) )
+                                         , transition ( '* <=> *'
+                                                    , animate('800ms ease-out')
+                                                    , { 
+                                                        params: {
+                                                          'gdcWide':   '600px auto 100px'
+                                                        , 'gdcNarrow': '200px auto 100px'
+                                                        }
+                                                      }
+                                                    )
+                                         ]
+                                       
+                                       )
+                              , trigger ( 'slideMenuRight'
+                                       , [ state ( 'wide'  , style ( { gridTemplateColumns : "200px auto 400px" } ) )
+                                         , state ( 'narrow', style ( { gridTemplateColumns : "200px auto 100px" } ) )
+                                         , transition ( '* <=> *'
+                                                    , animate('800ms ease-out')
+                                                    )
+                                         ]
+                                       )
                               ]
-              , templateUrl: './main-layout.component.html'
+              , templateUrl: './main-layout.component_1.html'
               , styleUrl: './main-layout.component.css'
               }
             )
 export class MainLayoutComponent implements OnInit {
+    
+              
+    /*
+    fadeAnimation = animation( [  style    ( { opacity: '{{ start }}' })
+                              ,  animate ( '{{ time }}'
+                                        ,  style ( { opacity: '{{ end }}' } )
+                                        )
+                              ]
+                            , { params: { time: '1000ms', start: 0, end: 1 }}
+                            )
+    */
+
         
-    menuWidth   : number = 500;
+    
+    menuWidthLeft  : string = "narrow"
+    menuWidthRight : string = "narrow"
+    
+    gridTemplateRows : string = "5% 90% 5%"
+    
+    gridTemplateColumnsLeftWide    : string = "600px auto 100px"
+    gridTemplateColumnsLeftNarrow  : string = "200px auto 100px"
+    gridTemplateColumnsRightWide   : string = "200px auto 400px"
+    gridTemplateColumnsRightNarrow : string = "200px auto 100px"
+    
+    menuWidth   : Map<string, number> = new Map<string, number>()
     menuHeight  : number = 70;
     
+    menuLeftLeftManageDrag : number = 0
+    menuLeftLeftManageDragRem : number = 0
+    
     menuLeftState   : string = ""
-    menuLeftLeft    : string = ""
-    menuLeftWidth   : string = ""
-    menuLeftTop     : string = ""
-    menuLeftBottom  : string = ""
+    menuLeftWidth   : string = "auto"
+    menuLeftLeft    : number = 0
+    menuLeftTop     : number = 0
+    menuLeftBottom  : number = 0
+    menuLeftLeftRem : number = 0
+    menuLeftWidthRem: number = 0
    
     menuRightState  : string = ""
     menuRightRight  : string = ""
@@ -181,19 +234,19 @@ export class MainLayoutComponent implements OnInit {
     
     menuTopLeftState    : string = ""
     menuTopRightState   : string = ""
-    menuTopLeft         : string = ""
+    menuTopLeft         : number = 0
     menuTopRight        : string = ""
     menuTopTop          : string = ""
     menuTopHeight       : string = ""
     
-    menuBottomLeft   : string = ""
+    menuBottomLeft   : number = 0
     menuBottomRight  : string = ""
     menuBottomBottom : string = ""
     menuBottomHeight : string = ""
     
     mainArreaLeftState  : string = ""
     mainArreaRightState : string = ""
-    mainArreaLeft       : string = ""
+    mainArreaLeft       : number = 0
     mainArreaTop        : string = ""
     mainArreaRight      : string = ""
     mainArreaBottom     : string = ""
@@ -205,63 +258,91 @@ export class MainLayoutComponent implements OnInit {
     
     ngOnInit(): void {
         
-        this.elementRef.nativeElement.style.setProperty ("--leftPosition", (this.menuWidth - 10) + "px" );
+        this.menuWidth.set ( "left", 500 )
+        
+        this.elementRef.nativeElement.style.setProperty ("--leftPosition", (this.menuWidth.get("left")! - 10) + "px" );
+        this.elementRef.nativeElement.style.setProperty ("--slideBackGround", "orange" );
+        this.elementRef.nativeElement.style.setProperty ("--result-background-color", "#fdf5e6" );
+        this.elementRef.nativeElement.style.setProperty ("--gridTemplateRows", this.gridTemplateRows )
+        //this.elementRef.nativeElement.style.setProperty ("--gridTemplateColumns", "200px auto 100px" )
+        
+        this.menuLeftLeftManageDrag = this.menuWidth.get("left")! - 5
         
         this.menuLeftState   = "inMenuLeft"
-        this.menuLeftLeft    = "0px"
-        this.menuLeftWidth   = this.menuWidth + "px"
-        this.menuLeftTop     = "0px"
-        this.menuLeftBottom  = "0px"
+        this.menuLeftLeft    = 0
+        this.menuLeftTop     = 0
+        this.menuLeftBottom  = 0
 
         this.menuRightState  = "inMenuRight"
         this.menuRightRight  = "0px"
-        this.menuRightWidth  = this.menuWidth + "px"
+        this.menuRightWidth  = this.menuWidth.get("left") + "px"
         this.menuRightTop    = "0px"
         this.menuRightBottom = "0px"
 
         this.menuTopLeftState   = "inArreaLeft"
         this.menuTopRightState  = "inArreaRight"
-        this.menuTopLeft        = this.menuWidth + "px"
-        this.menuTopRight       = this.menuWidth + "px"
+        this.menuTopLeft        = this.menuWidth.get("left")!
+        this.menuTopRight       = this.menuWidth.get("left") + "px"
         this.menuTopTop         = "0px"
         this.menuTopHeight      = this.menuHeight + "px"
 
-        this.menuBottomLeft   = this.menuWidth + "px"
-        this.menuBottomRight  = this.menuWidth + "px"
+        this.menuBottomLeft   = this.menuWidth.get("left")!
+        this.menuBottomRight  = this.menuWidth.get("left") + "px"
         this.menuBottomBottom = "0px"
         this.menuBottomHeight = this.menuHeight + "px"
 
         this.mainArreaLeftState = "inArreaLeft"
         this.mainArreaRightState= "inArreaRight"
-        this.mainArreaLeft      = this.menuWidth  + "px"
+        this.mainArreaLeft      = this.menuWidth.get("left")!
         this.mainArreaTop       = this.menuHeight + "px"
-        this.mainArreaRight     = this.menuWidth  + "px"
+        this.mainArreaRight     = this.menuWidth.get("left")  + "px"
         this.mainArreaBottom    = this.menuHeight + "px"
     }
     
-    public getMenuWidth() : number {
-        return this.menuWidth
+    toggleLeftMenuGrid ( type : string )  {
+        
+        switch ( type ) {
+            case 'enter':  this.menuWidthLeft = "wide";   break;
+            case 'leave':  this.menuWidthLeft = "narrow"; break;
+        }
     }
-
+    
+    toggleRightMenuGrid ( type : string )  {
+        
+        switch ( type ) {
+            case 'enter':  this.menuWidthRight = "wide";   break;
+            case 'leave':  this.menuWidthRight = "narrow"; break;
+        }
+    }
+    
     toggleLeftMenu() {
         
         if  ( this.menuLeftState === "inMenuLeft" )  {
             this.menuLeftState      = "outMenuLeft"
             this.menuTopLeftState   = "outArreaLeft"
             this.mainArreaLeftState = "outArreaLeft"
-            this.menuLeftLeft       = -this.menuWidth  + "px"
-            this.menuTopLeft        = "0px"
-            this.mainArreaLeft      = "0px"
-            this.menuBottomLeft     = "0px"
+            this.menuLeftLeftRem    = this.menuLeftLeft
+            this.menuLeftLeft       = 0
+            this.menuLeftWidthRem   = this.menuWidth.get ( "left" )!
+            this.menuWidth.set ( "left", 50 )
+            this.menuLeftLeftManageDragRem = this.menuLeftLeftManageDrag
+            this.menuLeftLeftManageDrag = -500
+            this.menuTopLeft        = 0
+            this.mainArreaLeft      = 0
+            this.menuBottomLeft     = 0
         }
         else  {
             this.menuLeftState      = "inMenuLeft"
             this.menuTopLeftState   = "inArreaLeft"
             this.mainArreaLeftState = "inArreaLeft"
-            this.menuLeftLeft       = "0px"
-            this.menuTopLeft        = this.menuWidth  + "px"
-            this.mainArreaLeft      = this.menuWidth  + "px"
-            this.menuBottomLeft     = this.menuWidth  + "px"
+            
+            this.menuWidth.set ( "left", this.menuLeftWidthRem )
+            this.menuLeftLeft       = this.menuLeftLeftRem
+            this.menuLeftLeftManageDrag = this.menuLeftLeftManageDragRem
+            
+            this.menuTopLeft        = this.menuWidth.get("left")!
+            this.mainArreaLeft      = this.menuWidth.get("left")!
+            this.menuBottomLeft     = this.menuWidth.get("left")!
         }
         
     }
@@ -284,7 +365,7 @@ export class MainLayoutComponent implements OnInit {
             this.menuRightState     = "outMenuRight"
             this.menuTopRightState  = "outArreaRight"
             this.mainArreaRightState= "outArreaRight"
-            this.menuRightRight     = -this.menuWidth  + "px"
+            this.menuRightRight     = -this.menuWidth.get("left")!  + "px"
             this.mainArreaRight     = "0px"
             this.menuTopRight       = "0px"
             this.menuBottomRight    = "0px"
@@ -294,9 +375,9 @@ export class MainLayoutComponent implements OnInit {
             this.menuTopRightState  = "inArreaRight"
             this.mainArreaRightState= "inArreaRight"
             this.menuRightRight     = "0px"
-            this.mainArreaRight     = this.menuWidth  + "px"
-            this.menuTopRight       = this.menuWidth  + "px"
-            this.menuBottomRight    = this.menuWidth  + "px"
+            this.mainArreaRight     = this.menuWidth.get("left")  + "px"
+            this.menuTopRight       = this.menuWidth.get("left")  + "px"
+            this.menuBottomRight    = this.menuWidth.get("left")  + "px"
         }
     }
     
@@ -312,6 +393,54 @@ export class MainLayoutComponent implements OnInit {
         }
     }
     
+    mouseDown : boolean = false
+    
+    mouseEvent ( type : string
+               , event : MouseEvent
+               )  {
+                   
+        //console.log ( type + " : " + event )
+        switch ( type )  {
+            case "down":
+                this.mouseDown = true
+                break
+            case "up":
+                this.mouseDown = false
+                //this.menuLeftLeftManageDrag = this.menuLeftLeft + this.menuWidth.get("left")!
+                break
+            case "move":
+                switch ( this.mouseDown )  {
+                    case true:
+                        this.mouseDrag ( event )
+                        break;
+                }
+                break
+        }
+    }
+    
+    mouseDrag ( event : MouseEvent )  {
+        console.log ( "drag : x = " + event.clientX  + "; y = " + event.clientY + "; menuLeftLeftManageDrag = " + this.menuLeftLeftManageDrag )
+        this.menuWidth.set ( "left", event.clientX - this.menuLeftLeft )
+        this.menuTopLeft        = event.clientX
+        this.mainArreaLeft      = event.clientX
+        this.menuBottomLeft     = event.clientX
+    }
+    
+    toggleLeftMenuWidth ( type : string
+                       , event : MouseEvent
+                       ) {
+                           
+        switch ( type )  {
+            case "enter":
+                this.menuLeftWidth = "auto"
+                break;
+            case "leave":
+                this.menuLeftWidth = "100px"
+                break;
+            default:
+                this.menuLeftWidth = "auto"
+        }
+    }
 }
 
 

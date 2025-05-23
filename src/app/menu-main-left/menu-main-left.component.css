@@ -1,6 +1,7 @@
 @import "mat-icon-button-sizes/style.css";
 
 :host {
+    grid-area: menuLeft;
     --border-color: red;
     --result-background-color: #fdf5e6;
     --menu-background-color: #ddd5c6;
@@ -10,15 +11,20 @@
 
     background: var(--result-background-color);
     color: #000;
-    position: absolute; /* absolute или fixed: влияет на вертикальный скроллинг */
+    /*
+    position: absolute;   absolute или fixed: влияет на вертикальный скроллинг  
     z-index: 999;
+    */
     font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
 
     border: 1px solid var(--border-color);
     border-radius: 5px;
     
     overflow-y: scroll; /* для  автоматического скроллинга */
+   
+    /*
     height:100vh;
+    */
 }
 
 h3.head {
@@ -29,7 +35,8 @@ h3.head {
     padding: 5px;
     padding-bottom: 30px;
     font-weight: bold;
-    text-align: center
+    text-align: center;
+    /*white-space: nowrap;*/
 }
 
 ul, li {
@@ -88,7 +95,7 @@ li ul {
     margin-left: calc(var(--menu-main-width)*-1 - 1px);
 }
 
-li.example-tree-container {
+li.asu-tree-container {
     border-bottom: 0;
 }
 
@@ -107,7 +114,7 @@ li.example-tree-container {
 
 }
 
-.example-tree-nested-node {
+.asu-tree-nested-node {
 
 }
 

@@ -2,35 +2,55 @@
     
     <!-- верхняя менюшка -->
     <app-menu-main-top-manage (mouseenter)="toggleTopMenu()"></app-menu-main-top-manage>
-    <app-menu-main-top [style.left]="menuTopLeft"
+    <app-menu-main-top [style.left]="menuTopLeft + 'px'"
                        [style.right]="menuTopRight"
                        [style.top]="menuTopTop"
                        [style.height]="menuTopHeight"
-                       [@slideInOutMenuLeft]="menuTopLeftState"
-                       [@slideInOutMenuRight]="menuTopRightState"
     ></app-menu-main-top> 
+                       <!--[@slideInOutMenuLeft]="menuTopLeftState"
+                       [@slideInOutMenuRight]="menuTopRightState"-->
     
     
-    <div class="menuLeftManage"></div>
+    <div class="menuLeftManageFixed"
+         (click)="toggleLeftMenu()"
+    ></div>
+    
+    
+    <div class="menuLeftManageDrag"
+         [style.left]="menuLeftLeftManageDrag + 'px'"
+         cdkDrag
+         (mousedown)="mouseEvent('down',$event)"
+         (mouseup)="mouseEvent('up',$event)"
+         (mousemove)="mouseEvent('move',$event)"
+         (mouseenter)="mouseEvent('enter',$event)"
+         (mouseleave)="mouseEvent('leave',$event)"
+        ></div>
     <!-- левая менюшка 
     <app-menu-main-left-manage (mouseenter)="toggleLeftMenu()"></app-menu-main-left-manage>-->
     
-    <app-menu-main-left [style.left]="menuLeftLeft"
+    <app-menu-main-left [style.left]="menuLeftLeft + 'px'"
+                        [style.top]="menuLeftTop + 'px'"
+                        [style.bottom]="menuLeftBottom + 'px'"
                         [style.width]="menuLeftWidth"
-                        [style.top]="menuLeftTop"
-                        [style.bottom]="menuLeftBottom"
-                        [@slideInOutMenuLeft]="menuLeftState"
+                        (mouseenter)="toggleLeftMenuWidth('enter',$event)"
+                        (mouseleave)="toggleLeftMenuWidth('leave',$event)"
     ></app-menu-main-left>   
+                        <!--[style.width]="menuWidth.get('left')! + 'px'"-->
+                        <!--[@slideInOutMenuLeft]="menuLeftState" -->
     
     <!-- окно вывода информации -->
-     <app-main-arrea [style.left]="mainArreaLeft"
+     <app-main-arrea 
                      [style.top]="mainArreaTop"
-                     [style.right]="mainArreaRight"
                      [style.bottom]="mainArreaBottom"
                      style="overflow-y: scroll;height:100vh;" 
-                     [@slideInOutMenuLeft]="mainArreaLeftState"
-                     [@slideInOutMenuRight]="mainArreaRightState"
+                     (mouseenter)="toggleLeftMenu()"
+                     (mouseleave)="toggleLeftMenu()"
     ></app-main-arrea>   <!-- для  ^^^ автоматического скроллинга вывода всей инфы -->    
+                     <!--[@slideInOutMenuLeft]="mainArreaLeftState"
+                     [@slideInOutMenuRight]="mainArreaRightState"
+                     [style.left]="mainArreaLeft + 'px'"
+                     [style.right]="mainArreaRight"
+                     -->
     
     <!-- правая менюшка -->
     <app-menu-main-right-manage (mouseenter)="toggleRightMenu()"></app-menu-main-right-manage>
@@ -43,7 +63,7 @@
     
     <!-- нижняя менюшка 
     <app-menu-main-bottom-manage (mouseenter)="toggleBottomMenu()"></app-menu-main-bottom-manage>
-    <app-menu-main-bottom [style.left]="menuBottomLeft"
+    <app-menu-main-bottom [style.left]="menuBottomLeft + 'px'"
                           [style.right]="menuBottomRight"
                           [style.bottom]="menuBottomBottom"
                           [style.height]="menuBottomHeight"

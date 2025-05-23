@@ -1,0 +1,92 @@
+<div class="asuFoundComponents-container mat-elevation-z24">
+    <table class="asuPrSAP">
+        <thead>
+            <tr class="asuPrSAP" style="border-bottom: 1px dotted;vertical-align: bottom;">
+                <td class="tableHead nppView"   rowspan="2">{{ getMessage("modSearch.npp") }}</td>
+                <td class="tableHead onOffView" rowspan="2" style="border-right: 0;">
+                    <a href="javascript:;" onClick="checkedSetAndUch('mslform',true )">On</a>/
+                    <a href="javascript:;" onClick="checkedSetAndUch('mslform',false)">Off</a>
+                </td>
+                <td class="tableHead quanView"        rowspan="2">{{ getMessage("modSearch.number") }}</td>
+                <td class="tableHead photoView"       rowspan="2">{{ getMessage("modSearch.photo") }}</td>
+                <td class="tableHead prefixView"      rowspan="2">{{ getMessage("modSearch.code") }}</td>
+                <td class="tableHead mainECOView"     rowspan="2">{{ getMessage("modSearch.mainECO") }}</td>
+                <td class="tableHead nameView"        colspan="4">{{ getMessage("modSearch.name") }}</td>
+                <td class="tableHead messageView"     rowspan="2">{{ getMessage("modSearch.message") }}</td>
+                <td class="tableHead plantView"       rowspan="2">{{ getMessage("modSearch.plant") }}</td>
+                <td class="tableHead cgView"          rowspan="2">{{ getMessage("modSearch.cg") }}</td>
+                <td class="tableHead componentView"   rowspan="2">{{ getMessage("modSearch.compName") }}</td>
+                <td class="tableHead designationView" colspan="3">{{ getMessage("modSearch.oboz") }}</td>
+                <td class="tableHead jtcView"         rowspan="2">{{ getMessage("modSearch.jtc") }}</td>
+                <td class="tableHead packObligView"   rowspan="2" innerHTML='{{ getMessage("modSearch.packOblig") }}'></td>
+                <td class="tableHead packingView"     rowspan="2">{{ getMessage("modSearch.packing") }}</td>
+                <td class="tableHead inBatchView"     rowspan="2" innerHTML='{{ getMessage("modSearch.inBatch") }}'></td>
+                <td class="tableHead lotView"         rowspan="2">{{ getMessage("modSearch.lot") }}</td>
+                <td class="tableHead annulPermView"   rowspan="2" innerHTML='{{ getMessage("modSearch.annulPerm") }}'></td>
+                <td class="tableHead skziView"        rowspan="2" innerHTML='{{ getMessage("modSearch.skzi") }}'></td>
+            </tr>
+            <tr class="asuPrSAP" style="border-bottom: 1px solid;vertical-align: bottom;">
+                <td class="tableHead nameASUView">{{ getMessage("modSearch.name.asu") }}</td>
+                <td class="tableHead nameCDView">{{ getMessage("modSearch.name.cd") }}</td>
+                <td class="tableHead nameVersionView">{{ getMessage("modSearch.name.version") }}</td>
+                <td class="tableHead nameECOView">{{ getMessage("modSearch.name.eco") }}</td>
+                <td class="tableHead designationECOView">{{ getMessage("modSearch.oboz.eco") }}</td>
+                <td class="tableHead designationCDView">{{ getMessage("modSearch.oboz.gost") }}</td>
+                <td class="tableHead designationTPView">{{ getMessage("modSearch.oboz.td") }}</td>
+            </tr>
+        </thead>
+        <tbody>
+            @for ( module of moduleFoundList; track module.id; let index = $index )  {
+                <tr class="asuPrSAP" style="vertical-align: top;" class="asuPrSAP" style="vertical-align: top;">
+                    <td class="tableHead nppView">{{ index + 1 }}</td>
+                    <td class="onOffView" style="text-align: center;border-right: 1px dotted;white-space: nowrap;"><input type="checkbox"></td>
+                    <td class="quanView"  style="text-align: center;border-right: 1px dotted;white-space: nowrap;"><input type="text" size="4" styleClass="add"></td>
+                    <td class="photoView" style="text-align: center;white-space: nowrap;">
+
+                    </td>
+                    <td class="prefixView" style="text-align: left;border-right: 1px dotted;white-space: nowrap;">
+                        {{ module.prefix }}
+                    </td>
+                    <td class="mainECOView" style="text-align: center;border-right: 1px dotted;white-space: nowrap;">
+
+                    </td>
+                    <td class="nameASUView" style="text-align: left;  border-right: 1px dotted;white-space: nowrap;">{{ module.nameASU }}</td>
+                    <td class="nameCDView" style="text-align: left;  border-right: 1px dotted;white-space: nowrap;">{{ module.nameCD }}</td>
+                    <td class="nameVersionView" style="text-align: left;  border-right: 1px dotted;white-space: nowrap;">{{ module.versionECO }}</td>
+                    <td class="nameECOView" style="text-align: left;  border-right: 1px dotted;white-space: nowrap;">{{ module.nameECO }}</td>
+                    <td class="messageView" style="text-align: left;  border-right: 1px dotted;white-space: nowrap;">
+
+                    </td>
+                    <td class="plantView" style="text-align: center;border-right: 1px dotted;white-space: nowrap;">{{ module.plant }}</td>
+                    <td class="cgView"    style="text-align: center;border-right: 1px dotted;white-space: nowrap;">{{ module.classGroup }}</td>
+                    <td class="componentView" style="text-align: left;  border-right: 1px dotted;white-space: nowrap;">{{ module.component }}</td>
+                    <td class="designationECOView" style="text-align: left;  border-right: 1px dotted;white-space: nowrap;">{{ module.designationECO }}</td>
+                    <td class="designationCDView" style="text-align: left;  border-right: 1px dotted;white-space: nowrap;">{{ module.designationCD }}</td>
+                    <td class="designationTPView" style="text-align: left;  border-right: 1px dotted;white-space: nowrap;">{{ module.designationTP }}</td>
+                    <td class="jtcView" style="text-align: left;border-right: 1px dotted;white-space: nowrap;">{{ module.jtc }}</td>
+                    <td class="packObligView" style="text-align: center;border-right: 1px dotted;white-space: nowrap;">
+                        @if (module.packOblig) { <img src="menu-images/yes.png" style="height: 15px;width: 15px;"> }
+                    </td>
+                    <td class="packingView" style="text-align: left;border-right: 1px dotted;white-space: nowrap;">
+                        @for ( packModule of module.packingList; track packModule; let ii = $index )  {
+                        <a   style="display: inline;padding-right: 10px;cursor: pointer;text-decoration: underline;" (click)="packingHistory(packModule[0])" title="{{ getMessage('modSearch.packingHistory.title') }}">{{ packModule[1] }}</a>
+                            <div style="display: inline;">{{ packModule[2] }}</div>
+                        }
+                    </td>
+                    <td class="inBatchView" style="text-align: center;border-right: 1px dotted;white-space: nowrap;">
+                        @if (module.inBatch) { <img src="menu-images/yes.png" style="height: 15px;width: 15px;"> }
+                    </td>
+                    <td class="lotView" style="text-align: center;border-right: 1px dotted;white-space: nowrap;">
+                        @if (module.inLot) { <img src="menu-images/yes.png" style="height: 15px;width: 15px;"> }
+                    </td>
+                    <td class="annulPermView" style="text-align: center;border-right: 1px dotted;white-space: nowrap;">
+                        @if (module.annulPerm) { <img src="menu-images/yes.png" style="height: 15px;width: 15px;"> }
+                    </td>
+                    <td class="skziView" style="text-align: center;border-right: 1px dotted;white-space: nowrap;">
+                        @if (module.skzi) { <img src="menu-images/yes.png" style="height: 15px;width: 15px;"> }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

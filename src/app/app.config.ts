@@ -13,6 +13,6 @@ export const appConfig: ApplicationConfig = {
              , provideRouter(routes)
              , provideHttpClient(withInterceptors([authTokenInterceptor, loggingInterceptor]))
              , CookieService
-             , provideAnimationsAsync()
+             , provideAnimationsAsync(), provideAnimationsAsync(), provideAnimationsAsync()
              ]
 };

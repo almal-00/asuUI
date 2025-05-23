@@ -1,0 +1,14 @@
+:host {
+    --border-color: red;
+    --result-background-color: #fdf5e6;
+
+    
+
+    /*
+    @include mat.tabs-overrides((
+    active-indicator-color: orange,
+    divider-color: red,
+    ));
+    */
+}
+

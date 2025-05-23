@@ -127,4 +127,9 @@ export class MenuMainLeftComponent implements OnInit {
     hasChildren = (index: number, node: MenuNode) => {
         return node.childs !== undefined && node.childs.value.length > 0;
     }
+    
+    logNode ( node : MenuNode ){
+        console.log ( node )
+        console.log ( this.treeControl.isExpanded(node) )
+    }
 }

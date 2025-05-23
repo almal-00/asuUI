@@ -1,5 +1,11 @@
 :host {
-    position: absolute; /* absolute или fixed: влияет на вертикальный скроллинг */
-    
+    grid-area: mainArrea;
+    overflow-y: scroll; /* для  автоматического скроллинга */
+    height     : auto;
+    /*border: 1px solid red;*/
+    border-radius: 5px;
+    /*
+    position: absolute;  absolute или fixed: влияет на вертикальный скроллинг
     padding: 5px;
+     */
 }

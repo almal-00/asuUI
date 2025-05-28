@@ -301,18 +301,25 @@ export class MainLayoutComponent implements OnInit {
     
     toggleLeftMenuGrid ( type : string )  {
         
+        /*
+        this.menuWidthLeft = "wide"
+        */
         switch ( type ) {
             case 'enter':  this.menuWidthLeft = "wide";   break;
             case 'leave':  this.menuWidthLeft = "narrow"; break;
         }
+        
     }
     
     toggleRightMenuGrid ( type : string )  {
         
+        /*
+        */
         switch ( type ) {
             case 'enter':  this.menuWidthRight = "wide";   break;
             case 'leave':  this.menuWidthRight = "narrow"; break;
         }
+        
     }
     
     toggleLeftMenu() {

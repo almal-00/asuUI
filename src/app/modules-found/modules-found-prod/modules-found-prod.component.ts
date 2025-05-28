@@ -13,7 +13,6 @@ import { UserService }                  from "../../services/user.service"
 import { Result }                       from "../../entity/result"
 import { ResultError }                  from "../../entity/result-error"
 import { AsuSavedList }                 from "../../entity/asu-saved-list"
-import { AsuModule }                    from "../../entity/asu-module"
 import { AsuModuleDisplay }             from "../../entity/asu-module-display"
 import { AsuUser }                      from "../../entity/asu-user"
 
@@ -35,6 +34,7 @@ export class ModulesFoundProdComponent implements OnInit {
     moduleFoundList : AsuModuleDisplay[] = []
     listNotEmpty    : boolean = false;
     router          : Router = inject(Router)
+    selected        : boolean[] = []
 
     ngOnInit(): void {
         
@@ -88,7 +88,17 @@ export class ModulesFoundProdComponent implements OnInit {
             this.router.createUrlTree ( [location.pathname.substring(0,location.pathname.indexOf("/",1)) +  '/packingHistory/' + moduleID] )
         )
 
-        window.open ( "https://alex.asudev.korundm.local/" + url )
+        window.open ( url )
+        
     }
+    
+    onSubmit ()  {
+        alert ( "!" )
+    }
+    
+    showFormControls(form: any) {
+        alert ( this.selected )
+    }
+    
     
 }

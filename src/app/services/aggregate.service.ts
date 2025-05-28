@@ -17,6 +17,10 @@ export class AggregateService {
 
     constructor() { }
     
+    getFoundComponentList<Result>( userID : number) {
+        return this.http.get<Result> ( environmentURL.asuaggregate + environmentPATH.aggregateGetComponentFoundList.replaceAll(/{userID}/gi, "" + userID ) )
+    }
+    
     getFoundModuleList<Result>( userID : number) {
         return this.http.get<Result> ( environmentURL.asuaggregate + environmentPATH.aggregateGetModuleFoundList.replaceAll(/{userID}/gi, "" + userID ) )
     }

@@ -1,4 +1,10 @@
-<div class="asuFoundComponents-container mat-elevation-z24">
+<form #moduleForm="ngForm" (ngSubmit)="onSubmit()">
+<button type="submit" [disabled]="!moduleForm.form.valid">Submit</button>
+<button (click)="showFormControls(moduleForm)">show</button>
+
+
+
+<div class="asuFoundModules-container mat-elevation-z24">
     <table class="asuPrSAP">
         <thead>
             <tr class="asuPrSAP" style="border-bottom: 1px dotted;vertical-align: bottom;">
@@ -36,11 +42,12 @@
             </tr>
         </thead>
         <tbody>
+            
             @for ( module of moduleFoundList; track module.id; let index = $index )  {
                 <tr class="asuPrSAP" style="vertical-align: top;" class="asuPrSAP" style="vertical-align: top;">
                     <td class="tableHead nppView">{{ index + 1 }}</td>
-                    <td class="onOffView" style="text-align: center;border-right: 1px dotted;white-space: nowrap;"><input type="checkbox"></td>
-                    <td class="quanView"  style="text-align: center;border-right: 1px dotted;white-space: nowrap;"><input type="text" size="4" styleClass="add"></td>
+                    <td class="onOffView" style="text-align: center;border-right: 1px dotted;white-space: nowrap;"><input type="checkbox" [(ngModel)]="selected" #selected="ngModel" name="selected" id="selected"></td>
+                    <td class="quanView"  style="text-align: center;border-right: 1px dotted;white-space: nowrap;"><input type="text" size="4" styleClass="add" name="quan" id="quan"></td>
                     <td class="photoView" style="text-align: center;white-space: nowrap;">
 
                     </td>
@@ -69,7 +76,7 @@
                     </td>
                     <td class="packingView" style="text-align: left;border-right: 1px dotted;white-space: nowrap;">
                         @for ( packModule of module.packingList; track packModule; let ii = $index )  {
-                        <a   style="display: inline;padding-right: 10px;cursor: pointer;text-decoration: underline;" (click)="packingHistory(packModule[0])" title="{{ getMessage('modSearch.packingHistory.title') }}">{{ packModule[1] }}</a>
+                            <a   style="display: inline;padding-right: 10px;cursor: pointer;text-decoration: underline;" (click)="packingHistory(packModule[0])" title="{{ getMessage('modSearch.packingHistory.title') }}">{{ packModule[1] }}</a>
                             <div style="display: inline;">{{ packModule[2] }}</div>
                         }
                     </td>
@@ -87,6 +94,8 @@
                     </td>
                 </tr>
             }
+            
         </tbody>
     </table>
 </div>
+</form>

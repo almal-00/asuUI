@@ -3,6 +3,8 @@ import { AsuModule }      from "./asu-module"
 export class AsuModuleDisplay {
 
     constructor ( public  id                : number
+                , public  selected          : boolean
+                , public  quan              : string
                 , public  prefix            : string
                 , public  baseECO           : string
                 , public  nameASU           : string

@@ -4,6 +4,7 @@ import { LoginPageComponent }       from './login-page/login-page.component';
 import { MainLayoutComponent }      from './main-layout/main-layout.component';
 import { HomeComponent }            from './home/home.component';
 import { OkeiListComponent }        from './okei-list/okei-list.component';
+import { ComponentsFoundComponent } from './components-found/components-found.component';
 import { ModulesFoundComponent }    from './modules-found/modules-found.component';
 import { PackingHistoryComponent }  from './packing-history/packing-history.component';
 import { StockListComponent }       from './stock-list/stock-list.component';
@@ -13,6 +14,7 @@ import { NotFoundComponent }        from './not-found/not-found.component';
 import { canActivateAuth }          from './services/access.guard';
 
 export const routes: Routes = [ { path: 'login', component: LoginPageComponent }
+                              , { path: 'packingHistory/:moduleID'    , component: PackingHistoryComponent }
                               , { path: ''
                                 , component: MainLayoutComponent
                                 , children: [ { path: ''                , component: HomeComponent }
@@ -21,8 +23,8 @@ export const routes: Routes = [ { path: 'login', component: LoginPageComponent }
                                             , { path: 'prodSiteList'    , component: ProdSiteListComponent }
                                             , { path: 'home'            , component: HomeComponent }
                                             , { path: 'about'           , component: AboutComponent }
+                                            , { path: 'componentsFound' , component: ComponentsFoundComponent }
                                             , { path: 'modulesFound'    , component: ModulesFoundComponent }
-                                            , { path: 'packingHistory/:moduleID'    , component: PackingHistoryComponent }
                                             , { path: '**'              , component: NotFoundComponent }
                                             ]
                                 , canActivate : [canActivateAuth]

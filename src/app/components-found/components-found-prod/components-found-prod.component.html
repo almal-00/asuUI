@@ -1,0 +1,112 @@
+<form>
+    <div class="asuFoundModules-container mat-elevation-z24">
+        <table class="asuPrSAP">
+            <thead>
+                <tr class="asuPrSAP" style="border-bottom: 1px dotted;vertical-align: bottom;">
+                    
+                </tr>
+            </thead>
+            <tbody>
+                @for ( asuCompName of compNameFoundList; track asuCompName.id; let index = $index )  {
+                   
+                    @if ( asuCompName.className == "asuGrpComp") {
+                        <tr class="asuPrSAP">
+                            <td style="padding: 10px;padding-bottom: 1px;text-align: left;font-weight: bold;font-style: italic;" colspan="15">{{ asuCompName.asuGroupName }}</td>
+                        </tr>
+                        <tr style="border-bottom: 1px dotted;vertical-align: bottom;" class="asuPrSAP">
+                            <td rowspan="2" class="tableHead nppView" innerHTML="{{ getMessage('compsSearch.npp'   ) }}"></td>
+                            <td rowspan="2" class="tableHead onOffView">
+                                <a href="javascript:;" onClick="checkedSet('cslform',true )">On</a>/
+                                <a href="javascript:;" onClick="checkedSet('cslform',false)">Off</a>
+                            </td>
+                            <td rowspan="2" class="tableHead quanView"      innerHTML="{{ getMessage('compsSearch.quan'    ) }}"></td>
+                            <td rowspan="2" class="tableHead posView"       innerHTML="{{ getMessage('compsSearch.pos'     ) }}"></td>
+                            <td rowspan="2" class="tableHead handView"      innerHTML="{{ getMessage('compsSearch.hand'    ) }}"></td>
+                            <td rowspan="2" class="tableHead archView"      innerHTML="{{ getMessage('compsSearch.zip'     ) }}"></td>
+                            <td rowspan="2" class="tableHead accountView"   innerHTML="{{ getMessage('compsSearch.account' ) }}"></td>
+                            <td rowspan="2" class="tableHead eolView"       innerHTML="{{ getMessage('compsSearch.eol'     ) }}"></td>
+                            <td rowspan="2" class="tableHead bunchView"     innerHTML="{{ getMessage('compsSearch.bunch'   ) }}"></td>
+                            <td rowspan="2" class="tableHead rawMatView"    innerHTML="{{ getMessage('compsSearch.rawMat'  ) }}"></td>
+                            <td colspan="2" class="tableHead nameView"      innerHTML="{{ getMessage('compsSearch.name'    ) }}"></td>
+                            <td rowspan="2" class="tableHead minNormView"   innerHTML="{{ getMessage('compsSearch.minNorm' ) }}"></td>
+                            <td rowspan="2" class="tableHead delLongView"   innerHTML="{{ getMessage('compsSearch.delLong' ) }}"></td>
+                            <td rowspan="2" class="tableHead expiDaysView"  innerHTML="{{ getMessage('compsSearch.expiDays') }}"></td>
+                            <td rowspan="2" class="tableHead subModuleView" innerHTML="{{ getMessage('compsSearch.module') }}"></td>
+                            <td rowspan="2" class="tableHead posStocksView" innerHTML="{{ getMessage('compsSearch.possibleIncomeStocks') }}"></td>
+                            <td rowspan="2" class="tableHead plantsView"    innerHTML="{{ getMessage('compsSearch.plant') }}"></td>
+                            <td rowspan="2" class="tableHead pspView"       innerHTML="{{ getMessage('compsSearch.psp') }}"></td>
+                            <td rowspan="2" class="tableHead accClassView"  innerHTML="{{ getMessage('compsSearch.accClass') }}"></td>
+                        </tr>
+                        <tr style="border-bottom: 1px dotted;vertical-align: bottom;" class="asuPrSAP">
+                            <td class="tableHead nameAsuView" innerHTML="{{ getMessage('compsSearch.name.asu'   ) }}"></td>
+                            <td class="tableHead nameEcoView" innerHTML="{{ getMessage('compsSearch.name.eco'   ) }}"></td>
+                        </tr>
+                    }
+                    @else {
+                        <tr class="asuPrSAP" style="vertical-align: top;">
+                            <td class="tableHead nppView">{{ index + 1 }}</td>
+                            <td class="onOffView" style="text-align: center;border-right: 1px dotted;white-space: nowrap;"><input type="checkbox" name="selected" id="selected"></td>
+                            <td class="quanView"  style="text-align: center;border-right: 1px dotted;white-space: nowrap;"><input type="text" size="4" styleClass="add" name="quan" id="quan"></td>
+                            <td class="posView"  style="border-right: 1px dotted;text-align: center;">{{ asuCompName.asuPos }}</td>
+                            <td class="handView" style="border-right: 1px dotted;text-align: center;">
+                                @if (asuCompName.hand) { <img src="menu-images/yes.png" style="height: 15px;width: 15px;"> }
+                            </td>
+                            <td class="archView" style="border-right: 1px dotted;text-align: center;">
+                                @if (asuCompName.zip) { <img src="menu-images/yes.png" style="height: 15px;width: 15px;"> }
+                            </td>
+                            <td class="accountView" style="border-right: 1px dotted;text-align: center;">
+                                @if (asuCompName.account) { <img src="menu-images/yes.png" style="height: 15px;width: 15px;"> }
+                            </td>
+                            <td class="eolView" style="border-right: 1px dotted;text-align: center;">
+                                @if (asuCompName.eol) { <img src="menu-images/yes.png" style="height: 15px;width: 15px;"> }
+                            </td>
+                            <td class="bunchView" style="border-right: 1px dotted;text-align: center;">
+                                
+                            </td>
+                            <td class="rawMatView" style="border-right: 1px dotted;text-align: center;">
+                                @if (asuCompName.rawMat) { <img src="menu-images/yes.png" style="height: 15px;width: 15px;"> }
+                            </td>
+                            <td class="nameAsuView"     style="border-right: 1px dotted;text-align: left;white-space: nowrap;">{{ asuCompName.asuAnalog }} {{ asuCompName.asuName }}</td>
+                            <td class="nameEcoView"     style="border-right: 1px dotted;text-align: left;">{{ asuCompName.ecoName }}</td>
+                            <td class="minNormView"     style="border-right: 1px dotted;text-align: center;">{{ asuCompName.minNorm }}</td>
+                            <td class="delLongView"     style="border-right: 1px dotted;text-align: center;">{{ asuCompName.delLong }}</td>
+                            <td class="expiDaysView"    style="border-right: 1px dotted;text-align: center;">{{ asuCompName.expiDays }}</td>
+                            <td class="subModuleView"   style="border-right: 1px dotted;text-align: left;">
+                                @if ( asuCompName.subModuleID != null )  {
+                                    {{ asuCompName.subModuleCode1 }}-{{ asuCompName.subModuleCode2 }} {{ asuCompName.subModuleName }}
+                                }
+                            </td>
+                            <td class="posStocksView" style="border-right: 1px dotted;text-align: left;white-space: nowrap;">
+                                @for ( asuStock of asuCompName.possibleAsuStockList; track asuStock.id )  {
+                                    <div>{{ asuStock.fcode }} {{ asuStock.name }}</div>
+                                }
+                            </td>
+                            <td class="plantsView" style="border-right: 1px dotted;text-align: left;">
+                                @if (asuCompName.plantIncomeList == '') {
+                                    <div title ="{{ getMessage('compsSearch.noIncome') }}">#</div>
+                                }
+                                @else { 
+                                    {{ asuCompName.plantIncomeList }}
+                                }
+                            </td>
+                            <td class="pspView" style="border-right: 1px dotted;text-align: center;">
+                                @if ( asuCompName.selfMadeListSize != 0 || asuCompName.purchasedID != null )  {
+                                    <!-- <a href="compPurchasedMap.htm?compNameID=${compName.id}" target="_blank"> -->
+                                        <img src="menu-images/yes.png" style="height: 15px;width: 15px;">
+                                    <!-- </a> -->
+                                }
+                            </td>
+                            <td class="accClassView" style="border-right: 1px dotted;text-align: left;">
+                                {{ asuCompName.acceptanceClassName }}
+                            </td>
+                        </tr>
+                    }
+                        
+                        
+                        
+                    
+                }
+            </tbody>
+        </table>
+    </div>
+</form>

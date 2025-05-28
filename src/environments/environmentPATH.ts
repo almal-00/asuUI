@@ -16,7 +16,8 @@ export const environmentPATH = {
 ,   slSetModuleList       : "/sl/moduleList/{userID}"
 ,   slDeleteModule        : "/sl/module?{IDList}"
 
-,   aggregateGetModuleFoundList  : "/aggregate/asumodule/list/found/{userID}"
+,   aggregateGetComponentFoundList  : "/aggregate/asucomponent/list/found/{userID}"
+,   aggregateGetModuleFoundList     : "/aggregate/asumodule/list/found/{userID}"
 
         
 };

@@ -1,19 +1,19 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit }    from '@angular/core';
+import {FormsModule}                    from '@angular/forms';
 
-import { MessageService }  from "../services/message.service"
-import { PlantService }  from "../services/plant.service"
-import { GrpCompService }  from "../services/grp-comp.service"
-import { Result }  from "../entity/result"
-import { ResultError }  from "../entity/result-error"
-import { AsuPlant }  from "../entity/asu-plant"
-import { AsuGrpComp }  from "../entity/asu-grp-comp"
+import { MessageService }   from "../services/message.service"
+import { PlantService }     from "../services/plant.service"
+import { GrpCompService }   from "../services/grp-comp.service"
+import { Result }           from "../entity/result"
+import { ResultError }      from "../entity/result-error"
+import { AsuPlant }         from "../entity/asu-plant"
+import { AsuGrpComp }       from "../entity/asu-grp-comp"
 
-@Component({
-  selector: 'app-comp-name-search',
-  standalone: true,
-  imports: [],
-  templateUrl: './comp-name-search.component.html',
-  styleUrl: './comp-name-search.component.css'
+@Component ( { selector     : 'app-comp-name-search'
+              , standalone  : true
+              , imports     : [ FormsModule ]
+              , templateUrl : './comp-name-search.component.html'
+              , styleUrl    : './comp-name-search.component.css'
 })
 export class CompNameSearchComponent implements OnInit {
     

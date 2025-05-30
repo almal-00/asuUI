@@ -33,13 +33,15 @@ export class MessageService {
                                    , { headers: new HttpHeaders().set('Content-Type', 'application/json; charset=UTF-8') }
                                    )
                      .subscribe ( res => {
+                                            // console.log ( "key = " + key + "; res = " + res )
                                             if  ( res.errorList.length === 0 )  {
                                                 for ( let i = 0; i < res.objectList.length; i++ )  this.mapMessage.set ( key, res.objectList[i] )
                                             }
                                             else  {
+                                                console.log ( "error for key = " + key )
                                                 for ( let i = 0; i < res.errorList.length; i++ )  this.mapMessage.set ( key, res.errorList[i].getMessage() )
                                                 console.log ( res.errorList.map ( function(o: any) {
-                                                                                                        return new ResultError ( o.message, o.argList );
+                                                                                                        return new ResultError ( o.message, o.argList )
                                                                                                     }
                                                                                  )
                                                             )                               

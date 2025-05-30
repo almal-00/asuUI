@@ -6,6 +6,7 @@ export class AsuCompNameDisplay {
                   public  className     : string
                 , public  asuGroupName  : string
                 , public  id            : number
+                , public  index         : number
                 , public  selected      : boolean
                 , public  quan          : string
                 , public  asuAnalog     : string

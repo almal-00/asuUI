@@ -16,13 +16,16 @@ export const authTokenInterceptor: HttpInterceptorFn = (req: HttpRequest<any>, n
         return refreshAndProceed ( authService, req, next )  
     }
     
+    // console.log ( `isRefreshing = ` + isRefreshing )
     //alert ( `Bearer ${token}` )
     
     return next ( addToken(req,token) ).pipe ( catchError ( err => {
+                                                                    console.log ( `err.status = ` + err.status )
                                                                     switch ( err.status ) {
                                                                         case 302:
                                                                             return refreshAndProceed ( authService, req, next )
                                                                         case 401:
+                                                                            console.log ( `call refreshAndProceed` )
                                                                             return refreshAndProceed ( authService, req, next )
                                                                     }
                                                                     
@@ -36,6 +39,7 @@ const refreshAndProceed = ( authService : AuthService
                         , req         : HttpRequest<any>
                         , next        : HttpHandlerFn
                         ) => {
+    console.log ( `refreshAndProceed: isRefreshing = ` + isRefreshing )
     if  ( ! isRefreshing )  {
         isRefreshing = true                  
         return authService.refreshAuthToken()

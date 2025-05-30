@@ -32,6 +32,7 @@ export class OkeiListComponent {
                                      console.log ( res.errorList.map(function(o: any) {
                                          return new ResultError ( o.message, o.argList );
                                      }) )
+                                     alert ( res.errorList );
                                 }
                                }
                       );

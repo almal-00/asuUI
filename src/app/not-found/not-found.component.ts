@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+
+import { MessageService }               from "../services/message.service"
 
 @Component({
   selector: 'app-not-found',
@@ -9,4 +11,10 @@ import { Component } from '@angular/core';
 })
 export class NotFoundComponent {
 
+    messageService  : MessageService = inject ( MessageService )
+
+    getMessage(key : string ) : string | undefined  {
+        return this.messageService.getMessage ( key )
+    }
+    
 }

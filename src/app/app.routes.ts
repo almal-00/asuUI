@@ -14,7 +14,10 @@ import { NotFoundComponent }        from './not-found/not-found.component';
 import { canActivateAuth }          from './services/access.guard';
 
 export const routes: Routes = [ { path: 'login', component: LoginPageComponent }
-                              , { path: 'packingHistory/:moduleID'    , component: PackingHistoryComponent }
+                              , { path          : 'packingHistory/:moduleID'
+                                , component     : PackingHistoryComponent
+                                , canActivate   : [canActivateAuth]
+                                }
                               , { path: ''
                                 , component: MainLayoutComponent
                                 , children: [ { path: ''                , component: HomeComponent }

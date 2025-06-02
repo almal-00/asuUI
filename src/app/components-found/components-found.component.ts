@@ -24,11 +24,21 @@ export class ComponentsFoundComponent implements OnInit {
 
     ngOnInit(): void {
          
+        // console.log ( "ComponentsFound.ngOnInit" )
         this.prodComponentTitle    = this.messageService.getMessage ( "foundCompList.productionComponents.title"     ) || "foundCompList.productionComponents.title"
         this.prodComponentExtTitle = this.messageService.getMessage ( "foundCompList.productionComponents.ext.title" ) || "foundCompList.productionComponents.ext.title"
         this.constrComponentTitle  = this.messageService.getMessage ( "foundCompList.engineeringComponents.title"    ) || "foundCompList.engineeringComponents.title"
          
     }
     
+    getMessage(key : string ) : string | undefined  {
+        return this.messageService.getMessage ( key )
+    }
     
+    selectedTabChange(data: any) {
+        // alert ( "!" )
+        this.prodComponentTitle    = this.messageService.getMessage ( "foundCompList.productionComponents.title"     ) || "foundCompList.productionComponents.title"
+        this.prodComponentExtTitle = this.messageService.getMessage ( "foundCompList.productionComponents.ext.title" ) || "foundCompList.productionComponents.ext.title"
+        this.constrComponentTitle  = this.messageService.getMessage ( "foundCompList.engineeringComponents.title"    ) || "foundCompList.engineeringComponents.title"
+    }
 }

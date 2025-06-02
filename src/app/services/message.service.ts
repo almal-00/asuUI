@@ -22,7 +22,8 @@ export class MessageService {
                , ...args    : unknown[]
                ) : string | undefined {
         
-        if  ( this.mapMessage.get ( key ) === undefined )  {
+        if  ( this.mapMessage.get ( key ) === undefined || this.mapMessage.get ( key ) === "" )  {
+            console.log ( "MessageService.getMessage: key = " + key + " undefined")
             this.mapMessage.set ( key, '' )
             this.http.post<Result> ( environmentURL.asumessage + environmentPATH.getMessage
                                    , JSON.stringify ( { "property" : key
@@ -33,12 +34,12 @@ export class MessageService {
                                    , { headers: new HttpHeaders().set('Content-Type', 'application/json; charset=UTF-8') }
                                    )
                      .subscribe ( res => {
-                                            // console.log ( "key = " + key + "; res = " + res )
+                                            console.log ( "MessageService.getMessage: key = " + key + "; res = " + JSON.stringify(res) )
                                             if  ( res.errorList.length === 0 )  {
                                                 for ( let i = 0; i < res.objectList.length; i++ )  this.mapMessage.set ( key, res.objectList[i] )
                                             }
                                             else  {
-                                                console.log ( "error for key = " + key )
+                                                console.log ( "MessageService.getMessage: error for key = " + key )
                                                 for ( let i = 0; i < res.errorList.length; i++ )  this.mapMessage.set ( key, res.errorList[i].getMessage() )
                                                 console.log ( res.errorList.map ( function(o: any) {
                                                                                                         return new ResultError ( o.message, o.argList )
@@ -49,6 +50,9 @@ export class MessageService {
                                         }                                
                                )
                                    
+        }
+        else {
+            console.log ( "MessageService.getMessage: key = " + key + " defined, value = " + this.mapMessage.get(key) )
         }
         return this.mapMessage.get(key);
     }

@@ -1,16 +1,17 @@
 <mat-tab-group  mat-stretch-tabs="false"
-                 mat-align-tabs="start"
-                 animationDuration="0ms"
-                 [backgroundColor]="'primary'" 
-                 [color]="'warn'"
-                 class="mat-elevation-z24"
+                mat-align-tabs="start"
+                animationDuration="0ms"
+                [backgroundColor]="'primary'" 
+                [color]="'warn'"
+                class="mat-elevation-z24"
+                (selectedTabChange)="selectedTabChange($event)"
 > <!-- ThemePalette можт быть: primary, warn, accent -->
-  <mat-tab label="{{ prodModuleTitle }}">
+  <mat-tab label="{{ getMessage ( 'foundModuleList.productionModules.title' ) }}">
       <ng-template matTabContent>
           <app-modules-found-prod></app-modules-found-prod>
       </ng-template>
   </mat-tab>
-  <mat-tab label="{{ constrModuleTitle }}">
+  <mat-tab label="{{ getMessage ( 'foundModuleList.constructorModules.title' ) }}">
       <ng-template matTabContent>
           <app-modules-found-constr></app-modules-found-constr>
       </ng-template>

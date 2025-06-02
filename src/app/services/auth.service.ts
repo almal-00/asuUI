@@ -16,8 +16,14 @@ export class AuthService {
     cookieService : CookieService = inject(CookieService)
     router        : Router = inject(Router)
 
-    token         : string | null = null;
-    refreshToken  : string | null = null;
+    token               : string | null = null
+    refreshToken        : string | null = null
+    got                 : string | null = null
+    expiresIn           : number | 0 = 0
+    refreshExpiresIn    : number | 0 = 0
+    tokenType           : string | null = null
+    sessionState        : string | null = null
+    scope               : string | null = null
 
     constructor() { }
 
@@ -71,8 +77,13 @@ export class AuthService {
                                         , { headers: new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded') }
                                         )
                    .pipe (
-                            tap ( val => { this.saveTokens(val) } )
+                            tap ( val => { 
+                                            //console.log ( "refreshAuthToken: saveTokens: val = " + val )
+                                            this.saveTokens ( val )
+                                         }
+                                )
                          ,  catchError ( err => {
+                                                //console.log ( "refreshAuthToken: catchError: err = " + JSON.stringify(err) )
                                                 this.logOut()
                                                 return throwError ( err )
                                               }
@@ -81,19 +92,38 @@ export class AuthService {
     } // refreshAuthToken
 
     saveTokens ( res : TokenResponse )  {
-        this.token = res.access_token;
-        this.refreshToken = res.refresh_token;
+        this.token              = res.access_token
+        this.refreshToken       = res.refresh_token
+        this.got                = new Date().toLocaleString() 
+        this.expiresIn          = res.expires_in 
+        this.refreshExpiresIn   = res.refresh_expires_in 
+        this.tokenType          = res.token_type 
+        this.sessionState       = res.session_state 
+        this.scope              = res.scope 
+        
 
-        this.cookieService.set ( 'token', this.token );
-        this.cookieService.set ( 'refreshToken', this.refreshToken );
+        this.cookieService.set ( 'token'            , this.token )
+        this.cookieService.set ( 'refreshToken'     , this.refreshToken )
+        this.cookieService.set ( 'got'              , this.got )
+        this.cookieService.set ( 'expiresIn'        , "" + this.expiresIn )
+        this.cookieService.set ( 'refreshExpiresIn' , "" + this.refreshExpiresIn )
+        this.cookieService.set ( 'tokenType'        , this.tokenType )
+        this.cookieService.set ( 'sessionState'     , this.sessionState )
+        this.cookieService.set ( 'scope'            , this.scope )
     } // saveTokens
     
     logOut ()  {
         this.cookieService.delete ( 'token' )
         this.cookieService.delete ( 'refreshToken' )
+        this.cookieService.delete ( 'expiresIn' )
+        this.cookieService.delete ( 'refreshExpiresIn' )
+        this.cookieService.delete ( 'tokenType' )
+        this.cookieService.delete ( 'sessionState' )
+        this.cookieService.delete ( 'scope' )
         this.token = null
         this.refreshToken = null
-        this.router.createUrlTree(['/login']);
+        //console.log ( "logOut: route to /login" )
+        this.router.navigate(['/login'])
     } // logOut
 
 } // AuthService

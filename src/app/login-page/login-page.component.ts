@@ -22,7 +22,7 @@ export class LoginPageComponent {
   onSubmit ( event: Event ) {
 
     if  ( this.form.valid ) {
-      console.log(this.form.value);
+      // console.log(this.form.value);
       this.authService
           .login(this.form.value)
           .subscribe ( res => {

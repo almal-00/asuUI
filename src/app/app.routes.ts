@@ -1,6 +1,7 @@
 import { RouterModule, Routes } from '@angular/router';
 
 import { LoginPageComponent }       from './login-page/login-page.component';
+import { InfoComponent }            from './info/info.component';
 import { MainLayoutComponent }      from './main-layout/main-layout.component';
 import { HomeComponent }            from './home/home.component';
 import { OkeiListComponent }        from './okei-list/okei-list.component';
@@ -14,6 +15,7 @@ import { NotFoundComponent }        from './not-found/not-found.component';
 import { canActivateAuth }          from './services/access.guard';
 
 export const routes: Routes = [ { path: 'login', component: LoginPageComponent }
+                              , { path: 'info',  component: InfoComponent }
                               , { path          : 'packingHistory/:moduleID'
                                 , component     : PackingHistoryComponent
                                 , canActivate   : [canActivateAuth]

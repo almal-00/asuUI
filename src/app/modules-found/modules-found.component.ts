@@ -31,4 +31,10 @@ export class ModulesFoundComponent implements OnInit {
         return this.messageService.getMessage ( key )
     }
     
+    selectedTabChange(data: any) {
+        // alert ( "!" )
+        this.prodModuleTitle = this.messageService.getMessage ( "foundModuleList.productionModules.title" ) || "foundModuleList.productionModules.title"
+        this.constrModuleTitle = this.messageService.getMessage ( "foundModuleList.constructorModules.title" ) || "foundModuleList.constructorModules.title"
+    }
+    
 }

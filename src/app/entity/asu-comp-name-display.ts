@@ -5,7 +5,7 @@ export class AsuCompNameDisplay {
     constructor (
                   public  className     : string
                 , public  asuGroupName  : string
-                , public  id            : number
+                , public  asuCompNameID : number
                 , public  index         : number
                 , public  selected      : boolean
                 , public  quan          : string

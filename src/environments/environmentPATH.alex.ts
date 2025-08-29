@@ -6,6 +6,8 @@ export const environmentPATH = {
 ,   plantList       : "/plant/list" 
 ,   grpCompList     : "/grpComp/list"
 ,   userName        : "/user/list/{username}"
+,   acceptanceClassList : "/acceptanceClass/list/"
+,   savedListComponentList : "/savedList/list/compName/{userID}/accelerate"
 
 ,   getMessage : "/message/get"
     
@@ -16,7 +18,11 @@ export const environmentPATH = {
 ,   slSetModuleList       : "/sl/moduleList/{userID}"
 ,   slDeleteModule        : "sl/module?{IDList}"
 
-,   aggregateGetComponentFoundList  : "/aggregate/asucomponent/list/found/{userID}"
-,   aggregateGetModuleFoundList     : "/aggregate/asumodule/list/found/{userID}"
+,   aggregateGetComponentSearchCondition        : "/aggregate/asucomponent/searchCondition/{userID}"
+,   aggregateGetComponentSearch                 : "/aggregate/asucomponent/search/{userID}"
+,   aggregateGetComponentFoundList              : "/aggregate/asucomponent/list/found/{userID}"
+,   aggregateGetComponentFoundClearSelected     : "/aggregate/asucomponent/list/found/selected/{userID}"
+,   aggregateGetComponentFoundClearNotSelected  : "/aggregate/asucomponent/list/found/notselected/{userID}"
+,   aggregateGetModuleFoundList                 : "/aggregate/asumodule/list/found/{userID}"
 
 };

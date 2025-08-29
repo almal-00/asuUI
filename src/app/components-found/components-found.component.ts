@@ -1,8 +1,8 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { MatTabsModule } from '@angular/material/tabs';
 
-import { ComponentsFoundProdComponent }     from './components-found-prod/components-found-prod.component';
 import { ComponentsFoundProdExtComponent }  from './components-found-prod-ext/components-found-prod-ext.component';
+import { ComponentsFoundProdComponent } from './components-found-prod/components-found-prod.component';
 import { ComponentsFoundConstrComponent }   from './components-found-constr/components-found-constr.component';
 import { MessageService }                   from "../services/message.service"
 

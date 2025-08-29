@@ -26,7 +26,7 @@
 
 
 table.asuPrSAP {
-    border-collapse:  collapse;
+    border-collapse:  separate;
     color:            black;
     background-color: #fdf5e6;
     border-color:     #666666;
@@ -37,6 +37,13 @@ table.asuPrSAP {
     border-radius:    10px;
 }
 
+h1.asuPrSAP {
+    color:          black;
+    font-size:      small;
+    font-weight:    bold;
+    /*background-color:  white;*/
+}
+
 th.tableHead
 , td.tableHead
 , font.tableHead  {
@@ -44,6 +51,7 @@ th.tableHead
     font-weight:      bold;
     text-transform:   lowercase;
     border-right:     1px dotted;
+    border-bottom:    1px dotted;
     text-align:       center;
     white-space:      nowrap;
 }

@@ -1,3 +1,23 @@
-.asuFoundComponents-container {
+asuFoundComponents-container {
+    border-radius: 15px;
+}
+
+
+.mat-mdc-menu-panel {
+    max-width: 1000px !important;
     
+}
+
+.mat-mdc-menu-item {
+    
+}
+
+.asuFoundComponents {
+    
+    padding: 5px;
+    margin: 5px;
+    font-size: smaller;
+    white-space: nowrap;
+   
+    min-height: 24px !important;
 }

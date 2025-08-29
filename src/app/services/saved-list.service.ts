@@ -15,6 +15,10 @@ export class SavedListService {
 
     constructor() { }
 
+    getComponentList<Result> ( userID : number)  {
+        return this.http.get<Result> ( environmentURL.asuweb + environmentPATH.savedListComponentList.replaceAll(/{userID}/gi, "" + userID ) )
+    }
+
     getModuleList<Result> ( userID : number)  {
         return this.http.get<Result> ( environmentURL.asusl + environmentPATH.slGetModuleList.replaceAll(/{userID}/gi, "" + userID ) )
     }

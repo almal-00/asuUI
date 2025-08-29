@@ -1,4 +1,4 @@
-import { RouterModule, Routes } from '@angular/router';
+import { RouterModule, ExtraOptions, Routes } from '@angular/router';
 
 import { LoginPageComponent }       from './login-page/login-page.component';
 import { InfoComponent }            from './info/info.component';
@@ -28,7 +28,7 @@ export const routes: Routes = [ { path: 'login', component: LoginPageComponent }
                                             , { path: 'prodSiteList'    , component: ProdSiteListComponent }
                                             , { path: 'home'            , component: HomeComponent }
                                             , { path: 'about'           , component: AboutComponent }
-                                            , { path: 'componentsFound' , component: ComponentsFoundComponent }
+                                            , { path: 'componentsFound' , component: ComponentsFoundComponent  }
                                             , { path: 'modulesFound'    , component: ModulesFoundComponent }
                                             , { path: '**'              , component: NotFoundComponent }
                                             ]
@@ -42,3 +42,7 @@ export const routes: Routes = [ { path: ''      , component: HomeComponent }
                               , { path: 'about' , component: AboutComponent }
                               , { path: '**'    , component: NotFoundComponent }
                               ];*/
+                              
+export const routerOptions: ExtraOptions = {
+  onSameUrlNavigation: 'reload' // or 'ignore' (default)
+};                              

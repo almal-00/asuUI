@@ -1,0 +1,8 @@
+:host {
+    margin: auto;
+    text-align: center;
+    padding: 50px;
+    color: red;
+    font-weight: bold;
+    font-size: large;
+}

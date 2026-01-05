@@ -1,0 +1,11 @@
+<nav [ngSwitch]="nodeCurrent.menuNodeType.code" style="white-space: nowrap;">
+    <nav *ngSwitchCase="1" style="color:black;">{{ nodeCurrent.item | message | async }}</nav>
+    <a   *ngSwitchCase="2" routerLink="{{nodeCurrent.route}}" routerLinkActive="active"  ariaCurrentWhenActive="page" style="text-decoration: none;color: black;">{{ nodeCurrent.item | message | async }}</a>
+    <nav *ngSwitchCase="3">
+        <nav [ngSwitch]="nodeCurrent.route" style="white-space: nowrap;">
+            <nav *ngSwitchCase="'compNameSearchForm'"><asu-comp-name-search></asu-comp-name-search></nav>
+            <nav *ngSwitchDefault>unknown form</nav>
+        </nav>
+    </nav>
+    <nav *ngSwitchDefault>unknown menu item type</nav>
+</nav>

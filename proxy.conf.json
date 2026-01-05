@@ -1,3 +1,32 @@
 {
-    
+    "/auth": {
+        "target": "https://alex.asudev.korundm.local",
+        "secure": false,
+        "changeOrigin": true
+    }
+,   "/asuMENU": {
+        "target": "https://alex.asudev.korundm.local",
+        "secure": false,
+        "changeOrigin": true
+    }
+,   "/asuWEBquarkus": {
+        "target": "https://alex.asudev.korundm.local",
+        "secure": false,
+        "changeOrigin": true
+    }
+,   "/asuMESSAGE": {
+        "target": "https://alex.asudev.korundm.local",
+        "secure": false,
+        "changeOrigin": true
+    }
+,   "/asuSL": {
+        "target": "https://alex.asudev.korundm.local",
+        "secure": false,
+        "changeOrigin": true
+    }
+,   "/asuAGGREGATE": {
+        "target": "https://alex.asudev.korundm.local",
+        "secure": false,
+        "changeOrigin": true
+    }            
 }

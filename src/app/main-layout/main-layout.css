@@ -1,0 +1,19 @@
+:host {
+    background: var(--result-background-color);   
+}
+
+.mainLayout {
+
+    background: var(--result-background-color);
+
+    display: grid;
+    /*grid-template-columns: var(--gridTemplateColumns);*/
+    grid-template-rows: var(--gridTemplateRows);
+    transition: 1000ms;
+    grid-template-areas: "menuLeft menuTop    menuRight"
+                         "menuLeft mainArrea  menuRight"
+                         "menuLeft menuBottom menuRight";
+    gap        : 5px;
+    height     : 100vh;
+
+}

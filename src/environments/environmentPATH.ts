@@ -1,11 +1,22 @@
 export const environmentPATH = {
 
-    stockList       : "/stock/list"
+    prefGet         : "/pref/get/"
+,   prefPut         : "/pref/put/"
+,   prefSearch      : "/pref/search/"
+,   prefCreate      : "/pref/create/"
+,   prefRead        : "/pref/read/"
+,   prefDelete      : "/pref/delete/"
+,   prefUpdate      : "/pref/update/"
+,   prefGraphql     : "/graphql/"
+
+,   stockList       : "/stock/list"
+,   stockTypeList   : "/stockType/list"
 ,   prodSiteList    : "/prodSite/list"
 ,   okeiList        : "/okei/list" 
 ,   plantList       : "/plant/list" 
 ,   grpCompList     : "/grpComp/list"
 ,   userName        : "/user/list/{username}"
+,   loadUser        : "/user/load/{userID}"
 ,   acceptanceClassList : "/acceptanceClass/list/"
 ,   savedListComponentList : "/savedList/list/compName/{userID}/accelerate"
 

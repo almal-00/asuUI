@@ -1,0 +1,56 @@
+<h3 class="head">{{ 'menu.head' | message: 'Korund-M' | async }} {{ (asuUser$ | async)?.oficialName }}</h3>
+
+@if ( isLoading )  {
+    <div style="width: 100%;text-align: center;padding-top: 20px;">
+        <img src="gs-animated.gif" alt="zagruzka menu...">
+        <br/>
+        {{ 'menu.loading' | message | async }}
+    </div>
+}
+
+<div>
+    <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
+
+        <mat-nested-tree-node *matTreeNodeDef="let node">
+            <li class="first-level">
+                <div class="mat-tree-node" (click)="logNode(node)">
+                    <asu-menu-cur-node [nodeCurrent]="node"></asu-menu-cur-node>
+                </div>
+            </li>
+        </mat-nested-tree-node>
+
+        <mat-nested-tree-node *matTreeNodeDef="let node; when: hasChildren">
+
+            <li class="asu-tree-container">
+                <div class="mat-tree-node" [ngSwitch]="node.route" (click)="logNode(node)">
+                    <button mat-icon-button mat-small-icon-button
+                            matTreeNodeToggle
+                            [matTreeNodeToggleRecursive]="recursive"
+                            [attr.aria-label]="'toggle ' + node.item"
+                            
+                    >
+                        <mat-icon [ngStyle]="{'color': myIconColor}" class="icon-display">
+                            <!-- https://www.angularjswiki.com/angular/angular-material-icons-list-mat-icon-list/ -->
+                            {{treeControl.isExpanded(node) ? 'assignment_returned' : 'add_to_queue'}}
+                        </mat-icon>
+                    </button>
+                    <asu-menu-cur-node [nodeCurrent]="node"></asu-menu-cur-node>
+                </div>
+
+                <ul  class="asu-tree-nested-node">
+                    @if (treeControl.isExpanded(node))  {
+                        <ng-container matTreeNodeOutlet></ng-container>
+                    }
+                </ul>
+
+            </li>
+        </mat-nested-tree-node>
+
+    </mat-tree>
+    <!-- реальный вызов дерева меню с бэка -->
+    @if ( treeData$ | async ) {}
+</div>
+
+
+
+

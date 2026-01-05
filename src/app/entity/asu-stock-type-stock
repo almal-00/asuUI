@@ -1,0 +1,12 @@
+export class AsuStockTypeStock {
+
+    constructor (
+        public id: number,
+        public asuStockType: AsuStockType,
+        public tcr: number,
+        public userCrID: number,
+        public tlm: number,
+        public userLmID: number,
+        // public  AsuProdSite  asuProdSiteForBuferStock;
+    ) { }
+}

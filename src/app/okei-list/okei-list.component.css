@@ -1,8 +1,0 @@
-:host {
-    --border-color: red;
-    --result-background-color: #fdf5e6;
-    
-    background: var(--result-background-color);
-    color: #000;
-    
-}

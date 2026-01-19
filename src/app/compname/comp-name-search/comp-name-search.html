@@ -1,1 +1,149 @@
-<p>comp-name-search works!</p>
+<form style="border: 1px solid;border-radius: 10px;padding: 5px;"
+      [formGroup]="compNameSearchForm"
+>
+    <table>
+        <tr style="vertical-align: top;">
+            <td style="text-align: right;">{{ 'menu.phrase.selPlant.1' | message | async}}</td>
+            <td style="text-align: left;">
+                <select formControlName="plantIDList" multiple="true" size="3">
+                    <option value="0">{{ 'menu.phrase.all' | message | async}}</option>
+                    @for (plant of plantList$ | async; track plant) {
+                        <option [value]="plant.id">{{plant.name}}</option>
+                    }
+                </select>
+            </td>
+        </tr>
+        <tr style="vertical-align: top;">
+            <td style="text-align: right;">{{ 'menu.phrase.selGrpComp.1' | message | async}}</td>
+            <td style="text-align: left;">
+                <select formControlName="grpCompIDList" multiple="true" size="5">
+                    @for (grpComp of grpCompList$ | async; track grpComp) {
+                        <option [value]="grpComp.id">{{grpComp.name}}</option>
+                    }
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: left;" colspan="2">
+                <input  type="text" size="50" formControlName="value">
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: left;white-space: nowrap;vertical-align: top;" colspan="2">
+                <table style="width: 100%;">
+                    <tr style="vertical-align: top;">
+                        <td style="text-align: left;">
+                            <input type="button" value="{{ 'menu.phrase.compSearch.name' | message | async }}" class="addsubmit" (click) = "search('NAME')">
+                            <br/>
+                            <input type="button" value="{{ 'menu.phrase.compSearch.pos' | message | async }}" class="addsubmit" (click) = "search('POS')">
+                        </td>
+                        <td style="text-align: left;">
+                            <input type="checkbox" formControlName="considerLetterSize">{{ 'menu.phrase.compSearch.considerLetterSize' | message | async }}
+                            <br/>
+                            <input type="checkbox" formControlName="findInFound">{{ 'menu.phrase.compSearch.findInFound' | message | async }}
+                        </td>
+                        <td style="text-align: left;border-left: 1px dotted;">
+                            <table style="width: 100%;margin: auto;">
+                                <tr>
+                                    <td style="text-align: right;">{{ 'menu.phrase.hand' | message | async }} </td>
+                                    <td style="text-align: left;">
+                                        <select formControlName="hand">
+                                            <option value="null">{{ 'menu.phrase.hand.any' | message | async }}</option>
+                                            <option value="true">{{ 'menu.phrase.hand.yes' | message | async }}</option>
+                                            <option value="false">{{ 'menu.phrase.hand.no' | message | async }}</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: right;">{{ 'menu.phrase.zip' | message | async }} </td>
+                                    <td style="text-align: left;">
+                                        <select formControlName="zip">
+                                            <option value="null">{{ 'menu.phrase.zip.any' | message | async }}</option>
+                                            <option value="true">{{ 'menu.phrase.zip.yes' | message | async }}</option>
+                                            <option value="false">{{ 'menu.phrase.zip.no' | message | async }}</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: right;">{{ 'menu.phrase.account' | message | async }} </td>
+                                    <td style="text-align: left;">
+                                        <select formControlName="account">
+                                            <option value="null">{{ 'menu.phrase.account.any' | message | async }}</option>
+                                            <option value="true">{{ 'menu.phrase.account.yes' | message | async }}</option>
+                                            <option value="false">{{ 'menu.phrase.account.no' | message | async }}</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: right;">{{ 'menu.phrase.minNorm' | message | async }} </td>
+                                    <td style="text-align: left;">
+                                        <select formControlName="minNorm">
+                                            <option value="null">{{ 'menu.phrase.minNorm.any' | message | async }}</option>
+                                            <option value="true">{{ 'menu.phrase.minNorm.yes' | message | async }}</option>
+                                            <option value="false">{{ 'menu.phrase.minNorm.no' | message | async }}</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr style="vertical-align: top;">
+                                    <td style="text-align: right;">{{ 'menu.phrase.componentAcceptanceClass' | message | async }} </td>
+                                    <td style="text-align: left;">
+                                        <select formControlName="acceptanceClassIDList" multiple="true" size="{{(acceptanceClassList$ | async)?.length}}">
+                                            @for (acceptanceClass of acceptanceClassList$ | async; track acceptanceClass ) {
+                                                <option [value]="acceptanceClass.id">{{acceptanceClass.name}}</option>
+                                            }
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr style="vertical-align: top;">
+                                    <td style="text-align: right;">{{ 'menu.phrase.eol' | message | async }} </td>
+                                    <td style="text-align: left;">
+                                        <select formControlName="eol">
+                                            <option value="null">{{ 'menu.phrase.eol.any' | message | async }}</option>
+                                            <option value="true">{{ 'menu.phrase.eol.yes' | message | async }}</option>
+                                            <option value="false">{{ 'menu.phrase.eol.no' | message | async }}</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr style="vertical-align: top;">
+                                    <td style="text-align: right;">{{ 'menu.phrase.deliveryLong' | message | async }} </td>
+                                    <td style="text-align: left;">
+                                        <select formControlName="deliveryLong">
+                                            <option value="null">{{ 'menu.phrase.deliveryLong.any' | message | async }}</option>
+                                            <option value="true">{{ 'menu.phrase.deliveryLong.yes' | message | async }}</option>
+                                            <option value="false">{{ 'menu.phrase.deliveryLong.no' | message | async }}</option>
+                                        </select>
+                                        <div id="divDeliveryLongValueID">
+                                            {{ 'menu.phrase.deliveryLong.more' | message | async }}
+                                            <input type="text" formControlName="deliveryLongValue" size="4">
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr style="vertical-align: top;">
+                                    <td style="text-align: right;">{{ 'menu.phrase.rawMat' | message | async }} </td>
+                                    <td style="text-align: left;">
+                                        <select formControlName="rawMat">
+                                            <option value="null">{{ 'menu.phrase.rawMat.any' | message | async }}</option>
+                                            <option value="true">{{ 'menu.phrase.rawMat.yes' | message | async }}</option>
+                                            <option value="false">{{ 'menu.phrase.rawMat.no' | message | async }}</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr style="vertical-align: top;">
+                                    <td style="text-align: right;">{{ 'menu.phrase.psp' | message | async }} </td>
+                                    <td style="text-align: left;">
+                                        <select formControlName="psp">
+                                            <option value="null">{{ 'menu.phrase.psp.any' | message | async }}</option>
+                                            <option value="true">{{ 'menu.phrase.psp.purchased' | message | async }}</option>
+                                            <option value="false">{{ 'menu.phrase.psp.made' | message | async }}</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    
+                </table>
+            </td>
+        </tr>
+    </table>
+</form>

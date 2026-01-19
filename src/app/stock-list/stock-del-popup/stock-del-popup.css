@@ -1,0 +1,10 @@
+:host {
+    background-color: gray;
+}
+
+input[type=button] {
+    padding: 10px;
+    background-color: lime;
+    font-size: small;
+    border-radius: 10px;
+}

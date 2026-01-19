@@ -1,3 +1,6 @@
+import { AsuProdSite } from "./asu-prod-site";
+import { AsuStockType }  from "./asu-stock-type"
+
 export class AsuStockTypeStock {
 
     constructor (
@@ -7,6 +10,6 @@ export class AsuStockTypeStock {
         public userCrID: number,
         public tlm: number,
         public userLmID: number,
-        // public  AsuProdSite  asuProdSiteForBuferStock;
+        public  asuProdSiteForBuferStock : AsuProdSite
     ) { }
 }

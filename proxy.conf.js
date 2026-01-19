@@ -62,6 +62,18 @@ const PROXY_CONFIG = [
       const dynamicToken = process.env.token || 'token';
       proxyReq.setHeader('Authorization', `Bearer ${dynamicToken}`);
     }
+  },
+  {
+    context: [
+      "/asuAGGREGATE"
+    ],
+    target: "https://alex.asudev.korundm.local",
+    secure: false,
+    changeOrigin: true, 
+    onProxyReq: (proxyReq, req, res) => {
+      const dynamicToken = process.env.token || 'token';
+      proxyReq.setHeader('Authorization', `Bearer ${dynamicToken}`);
+    }
   }
 ];
 

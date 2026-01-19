@@ -1,0 +1,66 @@
+<h1 mat-dialog-title cdkDrag cdkDragHandle cdkDragRootElement=".cdk-overlay-pane" style="padding: 10px;margin: auto;cursor: pointer;">{{'addSklad.head' | message | async}}</h1>
+
+<div mat-dialog-content style="margin: auto;"> 
+  
+  <form #createStockForm="ngForm" (ngSubmit)="stockCreate(createStockForm.value)">
+    
+    <table class="asuPrSAP">
+
+      <tr class="asuPrSAP">
+        <td style="text-align: right;">{{ "addSklad.number" | message | async }}</td>
+        <td style="text-align: left;">
+          <input type="text" size="2" maxlength="2" name="num" [(ngModel)] = "num" (ngModelChange)="changeValue()">
+        </td>
+      </tr>
+
+      <tr class="asuPrSAP">
+        <td style="text-align: right;">{{ "addSklad.name" | message | async }}</td>
+        <td style="text-align: left;"><input type="text" size="40" maxlength="40" name="name" [(ngModel)] = "name"  (ngModelChange)="changeValue()"></td>
+      </tr>
+
+      <tr class="asuPrSAP" style="vertical-align: top;">
+        <td style="text-align: right;">{{ "addSklad.type" | message | async }}</td>
+        <td style="text-align: left;">
+          <select name="stockTypeIDList" multiple="true" size="{{ stockTypeListSize }}" [(ngModel)] = "stockTypeIDList" (ngModelChange)="changeValue()">
+            @for (stockType of stockTypeListData$ | async; track stockType.id) {
+              <option value="{{stockType.id}}">{{stockType.description}}</option>
+            }
+          </select>
+        </td>
+      </tr>
+
+      <tr class="asuPrSAP" [style.display]="displayShow()">
+        <td style="text-align: right;white-space: nowrap;">{{'addSklad.buffer' | message | async}}</td>
+        <td style="text-align: left;" >
+          <select name="prodSiteID" [(ngModel)] = "prodSiteID" (ngModelChange)="changeValue()">
+            @for (prodSite of prodSiteListData$ | async; track prodSite.id) {
+              <option value="{{prodSite.id}}">{{prodSite.codeAndName}}</option>
+            }
+          </select>
+        </td>
+      </tr>
+
+      <tr class="asuPrSAP">
+        <td colspan="2" style="text-align: center;color: red;font-weight: bold;">{{ createCheckResult().getMessage() | message | async }}</td> 
+      </tr>
+
+      <tr class="asuPrSAP">
+        <td colspan="2" style="text-align: center;font-weight: bold;" [style.color]="createResultColor()">{{ createResult().getMessage() | message | async }}</td> 
+      </tr>
+
+      <tr class="asuPrSAP">
+        <td colspan="2">
+          <button mat-button class="addsubmit" [disabled] = "! canadd">{{'addSklad.exec' | message | async}}</button>
+          
+        </td>
+      </tr>
+
+    </table>
+  
+  </form>
+  
+</div>
+
+<mat-dialog-actions>
+  <button matButton [mat-dialog-close]="wasAdded" class="addsubmit" >{{'addSklad.cancel' | message | async}}</button>
+</mat-dialog-actions>

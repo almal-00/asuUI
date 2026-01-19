@@ -55,9 +55,28 @@ th.tableHead
     opacity: 0.0;
 }
 
+stockDel-dialog-container {
+    background-color: gray;
+    border: 1px solid black;
+    border-radius: 8px;
+}
+
+.stockDel-backdrop {
+    /* background-color: white; */
+    opacity: 0.0;
+}
+
 .addsubmit {
     padding: 10px;
     background-color: lime;
     font-size: small;
     border-radius: 10px;
+
 }
+.delsubmit {
+    padding: 10px;
+    background-color: red;
+    font-size: small;
+    border-radius: 10px;
+}
+

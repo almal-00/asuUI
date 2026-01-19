@@ -10,6 +10,9 @@ export const environmentPATH = {
 ,   prefGraphql     : "/graphql/"
 
 ,   stockList       : "/stock/list"
+,   stockCreate     : "/stock/create"
+,   stockCreateCheck: "/stock/createCheck"
+,   stockDelete     : "/stock/delete?stockID={stockID}"
 ,   stockTypeList   : "/stockType/list"
 ,   prodSiteList    : "/prodSite/list"
 ,   okeiList        : "/okei/list" 

@@ -1,0 +1,25 @@
+<mat-tab-group  mat-stretch-tabs="true"
+                mat-align-tabs="center"
+                animationDuration="0ms"
+                [backgroundColor]="'primary'" 
+                class="mat-elevation-z24"
+                (selectedTabChange)="selectedTabChange($event)"
+                (selectedIndexChange)="selectedIndexChange($event)"
+                [color]="'warn'"
+> <!-- ThemePalette можт быть: primary, warn, accent -->
+    <mat-tab label="{{ 'foundCompList.productionComponents.title' | message | async }}" labelClass="found-comps-label-class">
+        <ng-template matTabContent>
+            <asu-components-found-prod></asu-components-found-prod>
+        </ng-template>
+    </mat-tab>
+    <mat-tab label="{{ 'foundCompList.productionComponents.ext.title' | message | async }}">
+        <ng-template matTabContent>
+            <asu-components-found-prod-ext></asu-components-found-prod-ext>
+        </ng-template>
+    </mat-tab>
+    <mat-tab label="{{ 'foundCompList.engineeringComponents.title' | message | async }}">
+        <ng-template matTabContent>
+            <asu-components-found-constr></asu-components-found-constr>
+        </ng-template>
+    </mat-tab>
+</mat-tab-group>

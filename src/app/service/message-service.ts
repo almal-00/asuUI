@@ -12,8 +12,8 @@ export class MessageService {
 
   http : HttpClient = inject (HttpClient)
 
-  getMessage ( key   : string,
-             ...args : any[]
+  getMessage ( key  : string,
+               args? : string[]
              ) : Observable<string []> {
     return this.http.post<Result> ( environmentURL.asumessage + environmentPATH.getMessage,
                                   JSON.stringify ( { "property" : key

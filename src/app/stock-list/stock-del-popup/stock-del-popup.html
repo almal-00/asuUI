@@ -1,0 +1,14 @@
+<h1 mat-dialog-title cdkDrag cdkDragHandle cdkDragRootElement=".cdk-overlay-pane" style="padding: 10px;margin: auto;cursor: pointer;">{{'delSklad.head' | message | async}}</h1>
+
+<mat-dialog-content>
+    <div style="padding: 10px;">{{ 'menu.warn.removeStock' | message | async }}</div>
+    <div style="padding: 10px;">"{{ (asuStock | async)?.codeAndName }}"</div> 
+    <div style="padding: 10px;color: red;font-weight: bold;">
+        {{ deleteCheckResult().getMessage() | message | async }}
+      </div>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+    <div style="display: inline;padding: 10px;"><button mat-button class="delsubmit" (click)="deleteClick()">{{'delSklad.exec' | message | async}}</button></div>
+    <div style="display: inline;padding: 10px;"><button mat-button class="addsubmit" (click)="cancelClick()">{{'delSklad.cancel' | message | async}}</button></div>
+</mat-dialog-actions>

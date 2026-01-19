@@ -1,0 +1,10 @@
+
+<!-- @if ( 'entityInSavedListIn.head.compName' | message | async argValue)  {
+
+} -->
+
+<ng-container *ngIf="'entityInSavedListIn.head.compName' | message | async as argValue">
+    <h1 class="asuPrSAP">{{'entityInSavedListIn.head' | message:argValue | async}}</h1>
+</ng-container>
+
+

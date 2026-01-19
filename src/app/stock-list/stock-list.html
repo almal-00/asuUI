@@ -1,5 +1,5 @@
 
-@if ( hasRightToaddStock )  { <asu-stock-add></asu-stock-add> }
+@if ( hasRightToAddStock )  { <asu-stock-add (addStockEvent)="addStock($event)"></asu-stock-add> }
 
 <h1 class="asuPrSAP">{{ 'menu.phrase.head.sklad' | message | async }} </h1>
 
@@ -9,14 +9,32 @@
         <tr class="asuPrSAP" style="border-bottom: 1px solid;vertical-align: bottom;">
             <th style="border-bottom:1px solid;border-right:1px dotted;" class="tableHead" innerHtml = "{{ 'menu.phrase.codeSklad' | message | async }}"></th>
             <th style="border-bottom:1px solid;border-right:1px dotted;" class="tableHead" innerHtml = "{{ 'menu.phrase.nameSklad' | message | async }}"></th>
+            <th style="border-bottom:1px solid;border-right:1px dotted;" class="tableHead" innerHtml = "{{ 'menu.phrase.typeSklad' | message | async }}"></th>
+            <th style="border-bottom:1px solid;border-right:1px dotted;" class="tableHead" innerHtml = "{{ 'menu.phrase.grpCompForOrderSklad' | message | async }}"></th>
+            @if ( hasRightToDeleteStock )  {
+                <th style="border-bottom:1px solid;border-right:1px dotted;" class="tableHead" innerHtml = "{{ 'menu.phrase.removeSklad' | message | async }}"></th>
+            }
         </tr>
     </thead>
     
     <tbody>
-        @for ( stock of stockListData$ | async; track stock.id )  {
-            <tr>
+        @for ( stock of stockListDataSignal(); track stock.id )  {
+            <tr style="vertical-align: top;">
                 <td style="text-align: center;border-right:1px dotted;">{{ stock.fcode }}</td>
                 <td style="text-align: left;  border-right:1px dotted;">{{ stock.name }}</td>
+                <td style="text-align: left;  border-right:1px dotted;">
+                    @for ( stockTypeStock of stock.stockTypeStockList; track stockTypeStock.id ) {
+                        <div>{{ stockTypeStock.asuStockType.description }}</div>
+                    }
+                </td>
+                <td style="text-align: left;  border-right:1px dotted;">
+                    @for ( stockGroupComp of stock.groupCompList; track stockGroupComp.id ) {
+                        {{ stockGroupComp.fcode }} {{ stockGroupComp.name }}
+                    }
+                </td>
+                @if ( hasRightToDeleteStock )  {
+                    <td style="text-align: center;border-right: 1px dotted;"><img alt="" src="menu-images/cancel.png" style="cursor: pointer;" (click)="deleteStock(stock.id)"></td>
+                }
             </tr>
         }
     </tbody>

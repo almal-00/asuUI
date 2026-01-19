@@ -102,6 +102,6 @@ export class MainLeft implements OnInit {
 
   logNode(node: MenuNode) {
     //console.log(node)
-    console.log(this.treeControl.isExpanded(node))
+    //console.log(this.treeControl.isExpanded(node))
   }
 }

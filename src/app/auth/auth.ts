@@ -1,10 +1,14 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http'
 import { inject, Injectable } from '@angular/core'
-import { catchError, Observable, tap, throwError } from 'rxjs'
+import { catchError, concatMap, map, Observable, of, switchMap, tap, throwError } from 'rxjs'
 import { TokenResponse } from '../dto/token-response'
 import { environmentURL } from '../../environments/environmentURL'
 import { CookieService } from 'ngx-cookie-service'
 import { Router } from '@angular/router'
+import { AsuUser } from '../entity/asu-user'
+import { environmentPATH } from '../../environments/environmentPATH'
+import { UserService } from '../service/user-service'
+import { jwtDecode } from 'jwt-decode'
 
 @Injectable({
   providedIn: 'root',
@@ -14,6 +18,7 @@ export class Auth {
   httpClient = inject(HttpClient)
   cookieService = inject(CookieService)
   router = inject ( Router )
+  userService = inject ( UserService )
 
   token: string | null = null
   refreshToken: string | null = null
@@ -24,7 +29,7 @@ export class Auth {
   sessionState: string | null = null
   scope: string | null = null
 
-  login(payload: { username: string, password: string }): Observable<TokenResponse> {
+  login(payload: { username: string, password: string }): Observable<AsuUser> {
 
     const body = new HttpParams()
       .set('username', payload.username)
@@ -36,9 +41,15 @@ export class Auth {
       , body.toString()
       , { headers: new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded') }
     ).pipe(
-      tap(val => {
-        //console.log ( "Auth.login: " + JSON.stringify(val) )
-        this.saveTokens(val)
+      switchMap(token => {
+        // console.log ( "Auth.login: token = " + JSON.stringify(token) )
+        this.saveTokens(token)
+        return this.userService.loadUser(jwtDecode(this.getToken())["sub"]!.split(/[:]+/)[2])
+      }),
+      switchMap ( asuUser => {
+        // console.log ( "Auth.login: user = " + JSON.stringify(asuUser) )
+        this.saveUser ( asuUser )
+        return of(asuUser)
       })
     )
 
@@ -79,11 +90,20 @@ export class Auth {
     this.cookieService.set('scope', this.scope)
   }
 
+  saveUser ( asuUser : AsuUser )  {
+    // console.log ( "saveUser: asuUser = " + JSON.stringify(asuUser) )
+    this.cookieService.set('userID', "" + asuUser.id )
+  }
+
   getToken() : string {
     if ( ! this.token )  {
       return this.cookieService.get('token')
     }
     return this.token
+  }
+
+  getUserID () : string  {
+    return this.cookieService.get('userID')
   }
 
   refreshAuthToken(): Observable<TokenResponse> {

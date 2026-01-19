@@ -1,0 +1,5 @@
+:host {
+    table tbody tr:hover {
+        background-color: #ddd5c6;
+    }
+}

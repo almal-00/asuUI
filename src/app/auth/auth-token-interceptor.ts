@@ -51,13 +51,13 @@ const refreshAndProceed = (authService: Auth
   , req: HttpRequest<any>
   , next: HttpHandlerFn
 ) => {
-  console.log ( `refreshAndProceed: isRefreshing = ` + isRefreshing )
+  // console.log ( `refreshAndProceed: isRefreshing = ` + isRefreshing )
   if (!isRefreshing) {
     isRefreshing = true
     return authService.refreshAuthToken()
       .pipe(
         switchMap(res => {
-          console.log ( "refreshAndProceed: refreshAuthToken res = " + res )
+          // console.log ( "refreshAndProceed: refreshAuthToken res = " + res )
           isRefreshing = false
           return next(addToken(req, res.access_token))
         }

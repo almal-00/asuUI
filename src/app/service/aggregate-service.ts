@@ -8,6 +8,8 @@ import { Result } from '../entity/result';
 import { AsuCompNameSearchCondition } from '../entity/asu-comp-name-search-condition';
 import { AsuCompNameDisplay } from '../entity/asu-comp-name-display';
 import { Auth } from '../auth/auth';
+import { AsuCompNameInSavedList } from '../entity/asu-comp-name-in-saved-list';
+import { AsuSavedList } from '../entity/asu-saved-list';
 
 @Injectable({
   providedIn: 'root',
@@ -23,10 +25,14 @@ export class AggregateService {
       false, false, false, false, false, false, 0, 0, 0, 0, "", "", "", [], "", 0, 0, 0, 0,
       "", "", 0, 0, false, 0
   )
+  private asuCompNameInSavedListDefault = new AsuCompNameInSavedList ( 
+    new AsuCompName(0,"","",0,"",0,"","",0,"",0,"","",[],[],0,0,false,false,false,false,false,false,0,0,0,0,"","","",[],"",0,0,0,0,"","",0,0,false,0)
+  , new AsuSavedList(0,"","",0,0,0,[],[],[],[],[],false,false)
+  )
 
   public  readonly foundCompNamesDataSignal = signal<AsuCompNameDisplay []> ( [] )
   public  readonly foundCompNamesSizeDataSignal = computed ( () => this.foundCompNamesDataSignal().filter( asuCompNameDisplay => asuCompNameDisplay.className !== "asuGrpComp").length )
-
+  
   constructor ()  {
     this.reload(parseInt(this.auth.getUserID()))
   }
@@ -145,10 +151,10 @@ export class AggregateService {
   foundCompNameClearNotSelected ( userID         : number
                                 , compNameIDList : number[]
                                 ) : Observable<AsuCompNameDisplay []> {
-                                  return  this.http.post<Result> ( environmentURL.asuaggregate + environmentPATH.aggregateGetComponentFoundClearNotSelected.replaceAll(/{userID}/gi, "" + userID )
-                                       , JSON.stringify( compNameIDList )
-                                       , { headers: new HttpHeaders().set('Content-Type', 'application/json; charset=UTF-8') }
-                                       )
+    return  this.http.post<Result> ( environmentURL.asuaggregate + environmentPATH.aggregateGetComponentFoundClearNotSelected.replaceAll(/{userID}/gi, "" + userID )
+          , JSON.stringify( compNameIDList )
+          , { headers: new HttpHeaders().set('Content-Type', 'application/json; charset=UTF-8') }
+          )
     .pipe (
       map ( result => {
           if  ( result.errorList.length == 0 )  {
@@ -176,6 +182,35 @@ export class AggregateService {
       this.foundCompNamesDataSignal.set(list)
       //console.log ( "AggregateService.reload: signal has been changed!" )     
      })
+  }
+
+  getCompNameInSavedListList ( compNameIDList : number[], userID : number )  : Observable<AsuCompNameInSavedList []> {
+
+    // alert ( "compNameIDList = " + JSON.stringify(compNameIDList) )
+    return this.http.post<Result> ( environmentURL.asuaggregate + environmentPATH.aggregateGetCompNamesInSavedListsList.replaceAll(/{userID}/gi, "" + userID )
+                                  , JSON.stringify( compNameIDList )
+                                  , { headers: new HttpHeaders().set('Content-Type', 'application/json; charset=UTF-8') }                                  
+                                  )
+    .pipe (
+      // tap ( result => { console.log ( "AggregateService.getFoundComponentList: result = " + JSON.stringify(result) ) } ),
+      map ( result => {
+          if  ( result.errorList.length == 0 )  {
+            return result.objectList
+          }
+          else {
+            return result.errorList.map ( error => {
+                let r = Object.assign({}, this.asuCompNameInSavedListDefault)
+                r.compName.name = error.getMessage()
+                return r
+            } )
+          }
+      }),
+      catchError ( (error: HttpErrorResponse) => {
+        let r = Object.assign({}, this.asuCompNameInSavedListDefault)
+        r.compName.name = `${JSON.stringify(error.error)}`
+        return of([ r ])        
+      })
+    )
   }
 
 }

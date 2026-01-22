@@ -9,10 +9,11 @@ import {MatMenuModule,MatMenuTrigger}   from '@angular/material/menu'
 import { CompNameSearchMessage } from './comp-name-search-message/comp-name-search-message';
 import { CompNameResultSearchMessage } from './comp-name-result-search-message/comp-name-result-search-message';
 import { toObservable } from '@angular/core/rxjs-interop';
-import { Subscription } from 'rxjs';
+import { sequenceEqual, Subscription } from 'rxjs';
 import { AsuCompNameDisplay } from '../../../entity/asu-comp-name-display';
 import { Auth } from '../../../auth/auth';
 import { SavedListService } from '../../../service/saved-list-service';
+import { CompNameFoundFormService } from '../../../service/comp-name-found-form-service';
 
 @Injectable({
   providedIn: 'root'
@@ -30,7 +31,7 @@ export class ComponentsFoundProd implements OnInit {
   private auth = inject ( Auth )
   private aggregateService = inject ( AggregateService )
   private savedListService = inject ( SavedListService )
-  private formBuilder = inject ( FormBuilder )
+  private compNameFoundFormService = inject ( CompNameFoundFormService )
   private destroyRef = inject(DestroyRef)
   private dialog = inject(MatDialog)
 
@@ -39,7 +40,7 @@ export class ComponentsFoundProd implements OnInit {
   foundCompNamesSizeDataSignal = this.aggregateService.foundCompNamesSizeDataSignal
   foundCompNames$ = toObservable ( this.foundCompNamesDataSignal )
 
-  compNameFoundForm : FormGroup = this.formBuilder.group ( { sq: this.formBuilder.group({}) } )
+  compNameFoundForm! : FormGroup
 
   savedListDataSignal = this.savedListService.savedListCompNameDataSignal
 
@@ -55,14 +56,10 @@ export class ComponentsFoundProd implements OnInit {
     this.subscriptions.push ( this.foundCompNames$
       .subscribe ( ( asuCompNameDisplayList : AsuCompNameDisplay [] ) => {
       // console.log ( "ComponentsFoundProd.ngOnInit: asuCompNameDisplayList = " + asuCompNameDisplayList )
-      this.compNameFoundForm = this.formBuilder.group ( { sq : this.formBuilder.group ( { selected: this.formBuilder.array(asuCompNameDisplayList.map(a => a.selected == null ? false : a.selected))
-                                                                                        , quan    : this.formBuilder.array(asuCompNameDisplayList.map(a => a.quan == null ? "" : a.quan))
-                                                                                        }
-                                                                                      )
-                                                        }
-                                                      )
-      //  console.log ( "ComponentsFoundProd.ngOnInit: compNameFoundForm.value.selected = " + JSON.stringify(this.compNameFoundForm.value.selected)
-      //              + "; compNameFoundForm.value.quan = " + JSON.stringify(this.compNameFoundForm.value.quan)
+      this.compNameFoundFormService.init ( asuCompNameDisplayList )
+      this.compNameFoundForm = this.compNameFoundFormService.compNameFoundForm
+      // console.log ( "ComponentsFoundProd.ngOnInit: compNameFoundForm.value.sq = " + JSON.stringify(this.compNameFoundForm.value.sq)
+      //              //+ "; compNameFoundForm.value.quan = " + JSON.stringify(this.compNameFoundForm.value.quan)
       //              )
       })
     )
@@ -93,7 +90,7 @@ export class ComponentsFoundProd implements OnInit {
     if  ( this.dialogRefCompNameSearchMessage != null )  this.dialogRefCompNameSearchMessage.close()
     this.dialogRefCompNameSearchMessage = this.dialog.open ( CompNameSearchMessage, dialogConfig )
 
-    console.log ( "ComponentsFoundProd.openPopupSearchMessage: foundCompNamesSizeDataSignal = " + this.foundCompNamesSizeDataSignal() )
+    // console.log ( "ComponentsFoundProd.openPopupSearchMessage: foundCompNamesSizeDataSignal = " + this.foundCompNamesSizeDataSignal() )
      
   }
 
@@ -101,7 +98,7 @@ export class ComponentsFoundProd implements OnInit {
     // console.log ( "ComponentsFoundProd.closePopupSearchMessage: dialogRefCompNameSearchMessage = " + this.dialogRefCompNameSearchMessage )
     if ( this.dialogRefCompNameSearchMessage != null )  this.dialogRefCompNameSearchMessage.close()
     this.dialogRefCompNameSearchMessage = undefined
-    console.log ( "ComponentsFoundProd.closePopupSearchMessage: foundCompNamesSizeDataSignal = " + this.foundCompNamesSizeDataSignal() )
+    // console.log ( "ComponentsFoundProd.closePopupSearchMessage: foundCompNamesSizeDataSignal = " + this.foundCompNamesSizeDataSignal() )
   }
 
   openPopupResultSearchMessage ( data : any ) : void {
@@ -141,24 +138,14 @@ export class ComponentsFoundProd implements OnInit {
   }
 
   clearSelected () : void {
-    let compNameIDList = []
-    for ( let i = 0; i < this.foundCompNamesDataSignal().length; i++ )  {
-      if  ( this.compNameFoundForm.value.sq.selected[i] === true )  compNameIDList.push ( this.foundCompNamesDataSignal()[i].asuCompNameID )
-    }
-    
-    this.aggregateService.foundCompNameClearSelected ( parseInt(this.auth.getUserID()),compNameIDList )
+    this.aggregateService.foundCompNameClearSelected ( parseInt(this.auth.getUserID()),this.getSelectedIDList() )
     .subscribe ( res => {
         this.aggregateService.reload(parseInt(this.auth.getUserID()))        
     })
   }
 
   clearNotSelected () : void {
-    let compNameIDList = []
-    for ( let i = 0; i < this.foundCompNamesDataSignal().length; i++ )  {
-      if  ( this.compNameFoundForm.value.sq.selected[i] === true )  compNameIDList.push ( this.foundCompNamesDataSignal()[i].asuCompNameID )
-    }
-    
-    this.aggregateService.foundCompNameClearNotSelected ( parseInt(this.auth.getUserID()),compNameIDList )
+    this.aggregateService.foundCompNameClearNotSelected ( parseInt(this.auth.getUserID()),this.getSelectedIDList() )
     .subscribe ( res => {
         this.aggregateService.reload(parseInt(this.auth.getUserID()))        
     })
@@ -168,4 +155,14 @@ export class ComponentsFoundProd implements OnInit {
     alert ( savedListID)
   }
 
+  public getSelectedIDList() : number[] {
+    return this.compNameFoundFormService.getSelectedIDList()
+  }
+
+  checkedSet ( value : boolean )  : void {
+    //alert ( this.compNameFoundFormService.getSelectedIDList() )
+    this.compNameFoundFormService.setSelected ( value )
+    
+
+  }
 }

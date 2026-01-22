@@ -38,6 +38,6 @@ export const environmentPATH = {
 ,   aggregateGetComponentFoundClearSelected     : "/aggregate/asucomponent/list/found/selected/{userID}"
 ,   aggregateGetComponentFoundClearNotSelected  : "/aggregate/asucomponent/list/found/notselected/{userID}"
 ,   aggregateGetModuleFoundList                 : "/aggregate/asumodule/list/found/{userID}"
-
+,   aggregateGetCompNamesInSavedListsList       : "/aggregate/savedList/compName/list/{userID}"
         
 };

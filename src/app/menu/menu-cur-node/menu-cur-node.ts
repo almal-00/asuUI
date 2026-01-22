@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'asu-menu-cur-node',
-  imports: [CompNameSearch,NgSwitch, NgSwitchCase, NgSwitchDefault, MessagePipe,RouterLink, AsyncPipe],
+  imports: [CompNameSearch, MessagePipe, RouterLink, AsyncPipe,NgSwitch,NgSwitchDefault,NgSwitchCase],
   templateUrl: './menu-cur-node.html',
   styleUrl: './menu-cur-node.css',
 })

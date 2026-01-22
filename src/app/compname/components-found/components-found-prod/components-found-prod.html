@@ -48,8 +48,7 @@
                             <tr style="border-bottom: 1px dotted;vertical-align: bottom;" class="asuPrSAP">
                                 <td class="tableHead nppView" innerHTML="{{ 'compsSearch.npp'   | message | async }}"></td>
                                 <td class="tableHead onOffView">
-                                    <a href="javascript:;" onClick="checkedSet('cslform',true )">On</a>/
-                                    <a href="javascript:;" onClick="checkedSet('cslform',false)">Off</a>
+                                    <div (click)="checkedSet(true)" style="cursor: pointer;display: inline;">On</div>/<div (click)="checkedSet(false)" style="cursor: pointer;display: inline;">Off</div>
                                 </td>
                                 <td class="tableHead quanView"      innerHTML="{{ 'compsSearch.quan'    | message | async }}"></td>
                                 <td class="tableHead posView"       innerHTML="{{ 'compsSearch.pos'     | message | async }}"></td>
@@ -65,6 +64,8 @@
                         }
                         @else {
                             <tr class="asuPrSAP" style="vertical-align: top;">
+                                <div formArrayName="id" style="display: none;"><input type="hidden" id="id-{{idx}}" name = "id-{{idx}}" [formControlName]="idx"></div>
+                                
                                 <td class="nppView"   style="text-align: center;border-right: 1px dotted;white-space: nowrap;color: gray;">{{ asuCompNameDisplay.index }}</td>
                                 <td class="onOffView" style="text-align: center;border-right: 1px dotted;white-space: nowrap;">
                                     <div formArrayName="selected">

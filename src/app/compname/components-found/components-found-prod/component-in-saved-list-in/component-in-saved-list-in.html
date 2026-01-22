@@ -1,10 +1,28 @@
+@if ('entityInSavedListIn.head.compName' | message | async; as argValue) {
+  <h1 class="asuPrSAP">{{'entityInSavedListIn.head' | message:argValue | async}}</h1>
 
-<!-- @if ( 'entityInSavedListIn.head.compName' | message | async argValue)  {
-
-} -->
-
-<ng-container *ngIf="'entityInSavedListIn.head.compName' | message | async as argValue">
-    <h1 class="asuPrSAP">{{'entityInSavedListIn.head' | message:argValue | async}}</h1>
-</ng-container>
+  <table class="asuPrSAP">
+    <thead>
+        <tr class="asuPrSAP" style="border-bottom: 1px dotted;">
+            <th class="tableHead" innerHTML="{{ 'entityInSavedListIn.npp'               | message | async }}" ></th>
+            <th class="tableHead" innerHTML="{{ 'entityInSavedListIn.compName'          | message | async }}" ></th>
+            <th class="tableHead" innerHTML="{{ 'entityInSavedListIn.quan'              | message | async }}" ></th>
+            <th class="tableHead" innerHTML="{{ 'entityInSavedListIn.savedList'         | message | async }}" ></th>
+            <th class="tableHead" innerHTML="{{ 'entityInSavedListIn.savedList.comments'| message | async }}" ></th>
+        </tr>
+    </thead>
+    <tbody>
+        @for ( compNameInSavedList of compNamesInSavedListsData$ | async; track compNameInSavedList.id; let idx = $index )  {
+            <tr>
+                <td style="text-align: center;border-right: 1px dotted;color: gray;">{{ idx + 1 }}</td>
+                <td style="text-align: left;border-right: 1px dotted;">{{ compNameInSavedList.compName.groupCode}}-{{ compNameInSavedList.compName.pos }}-{{ compNameInSavedList.compName.analog }} {{ compNameInSavedList.compName.name}}</td>
+                <td style="text-align: center;border-right: 1px dotted;">{{ compNameInSavedList.quan }}</td>
+                <td style="text-align: left;border-right: 1px dotted;">{{ compNameInSavedList.savedList.name }}</td>
+                <td style="text-align: left;border-right: 1px dotted;">{{ compNameInSavedList.savedList.comments }}</td>
+            </tr>
+        }
+    </tbody>
+  </table>
+}
 
 
